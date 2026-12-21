@@ -1,0 +1,78 @@
+{
+  "build": "physical-recut-v14",
+  "chapters": {
+    "2": [
+      {
+        "originalStart": 41.5,
+        "asset": "media/actions/ch2_e3.mp4",
+        "duration": 6.5,
+        "newStart": 41.5
+      },
+      {
+        "originalStart": 62.5,
+        "asset": "media/actions/ch2_e13.mp4",
+        "duration": 7.46,
+        "newStart": 69.0
+      }
+    ],
+    "3": [
+      {
+        "originalStart": 160.0,
+        "asset": "media/actions/ch3_e56.mp4",
+        "duration": 6.46,
+        "newStart": 160.0
+      },
+      {
+        "originalStart": 245.0,
+        "asset": "media/actions/ch3_e24.mp4",
+        "duration": 5.79,
+        "newStart": 251.46
+      },
+      {
+        "originalStart": 510.0,
+        "asset": "media/actions/ch3_e83.mp4",
+        "duration": 7.96,
+        "newStart": 522.25
+      }
+    ],
+    "4": [
+      {
+        "originalStart": 82.0,
+        "asset": "media/actions/ch4_e19.mp4",
+        "duration": 5.46,
+        "newStart": 82.0
+      },
+      {
+        "originalStart": 117.0,
+        "asset": "media/actions/happywan_ch4_sirius.mp4",
+        "duration": 6.04,
+        "newStart": 122.46
+      },
+      {
+        "originalStart": 145.0,
+        "asset": "media/actions/ch4_e20_combat.mp4",
+        "duration": 7.83,
+        "newStart": 156.5
+      }
+    ],
+    "5": [
+      {
+        "originalStart": 43.955,
+        "asset": "media/actions/ch5_e16.mp4",
+        "duration": 5.83,
+        "newStart": 43.955
+      }
+    ]
+  },
+  "actualDurations": {
+    "1": 140.27,
+    "2": 133.53,
+    "3": 673.4,
+    "4": 262.42,
+    "5": 148.63
+  },
+  "notes": [
+    "新增动作片段直接插入主片",
+    "动作片段使用原主片音轨保持对白连续"
+  ]
+}

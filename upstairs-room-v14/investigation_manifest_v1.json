@@ -1,0 +1,626 @@
+{
+  "schema": 1,
+  "build": "physical-recut-v14",
+  "title": "五章调查清单 · 平行宇宙旁观者版",
+  "viewpoint": "harry_observer",
+  "mainlinePolicy": "fixed",
+  "interactionActions": [
+    "inspect",
+    "compare",
+    "link",
+    "wait"
+  ],
+  "evidenceStates": [
+    "unobserved",
+    "observed",
+    "linked",
+    "confirmed"
+  ],
+  "noInteractionPlayback": true,
+  "chapters": [
+    {
+      "n": 1,
+      "title": "钉子",
+      "question": "平行宇宙从哪一秒分叉，什么证据证明小天狼星真的活着离开",
+      "evidence": [
+        {
+          "id": "E1-01",
+          "scene_id": "ch1_s1_veil_branch",
+          "story_event": "原本命中",
+          "observation": "咒语命中，小天狼星失衡并被帷幕吞没",
+          "source_asset": "media/actions/ch1_original_failure.mp4",
+          "delivery": "integrated_main_video",
+          "must_show": true,
+          "entry_condition": [],
+          "observeAt": 8.8
+        },
+        {
+          "id": "E1-02",
+          "scene_id": "ch1_s1_veil_branch",
+          "story_event": "本次闪避",
+          "observation": "小天狼星侧身闪避，咒语擦过肩侧",
+          "source_asset": "media/actions/ch1_current_dodge.mp4",
+          "delivery": "integrated_main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E1-01"
+          ],
+          "observeAt": 20.0
+        },
+        {
+          "id": "E1-03",
+          "scene_id": "ch1_s1_veil_branch",
+          "story_event": "共同起点",
+          "observation": "两段结果共享同一个战斗起点",
+          "source_asset": "media/01.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E1-01",
+            "E1-02"
+          ],
+          "observeAt": 8.8
+        },
+        {
+          "id": "E1-04",
+          "scene_id": "ch1_s2_room_map",
+          "story_event": "两人离开",
+          "observation": "哈利和小天狼星一起离开魔法部",
+          "source_asset": "media/01.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E1-02"
+          ],
+          "observeAt": 24.0
+        },
+        {
+          "id": "E1-05",
+          "scene_id": "ch1_s3_hook_glove",
+          "story_event": "地图和钉子",
+          "observation": "房间地图和门背后的钉子保留位置关系",
+          "source_asset": "media/01.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E1-04"
+          ],
+          "observeAt": 78.2
+        },
+        {
+          "id": "E1-06",
+          "scene_id": "ch1_s3_hook_glove",
+          "story_event": "拳套痕迹",
+          "observation": "拳套内侧出现不属于达力的痕迹",
+          "source_asset": "media/actions/ch1_e13.mp4",
+          "delivery": "integrated_main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E1-05"
+          ],
+          "observeAt": 86.12
+        },
+        {
+          "id": "E1-07",
+          "scene_id": "ch1_s4_mirror_close",
+          "story_event": "镜面信号",
+          "observation": "双面镜短暂亮起但没有完整回应",
+          "source_asset": "media/01.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E1-06"
+          ],
+          "observeAt": 123.04
+        }
+      ],
+      "chain": [
+        "E1-01|compare|E1-02",
+        "E1-02|causes|E1-04",
+        "E1-04|leaves_trace|E1-05",
+        "E1-05|supports|E1-06",
+        "E1-06|continues|E1-07"
+      ],
+      "unknowns": [
+        "双面镜另一端是谁",
+        "钉子为何被留在门后",
+        "拳套痕迹来自哪段经历"
+      ],
+      "completion_signal": "确认小天狼星没有穿过帷幕",
+      "following_scene": "ch2_s1_kitchen_object"
+    },
+    {
+      "n": 2,
+      "title": "扔掉的东西",
+      "question": "小天狼星为何要丢掉这个物件，克利切为何拼命保留，第四道咒语真正改变了什么",
+      "evidence": [
+        {
+          "id": "E2-01",
+          "scene_id": "ch2_s1_kitchen_object",
+          "story_event": "挂坠盒闭合·前",
+          "observation": "施法前挂坠盒保持闭合",
+          "source_asset": "media/02.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [],
+          "observeAt": 49.5
+        },
+        {
+          "id": "E2-02",
+          "scene_id": "ch2_s1_kitchen_object",
+          "story_event": "麻袋被护住",
+          "observation": "克利切护住麻袋，小天狼星急于丢弃物件",
+          "source_asset": "media/02.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E2-01"
+          ],
+          "observeAt": 56.5
+        },
+        {
+          "id": "E2-03",
+          "scene_id": "ch2_s2_fourth_spell",
+          "story_event": "施法准备",
+          "observation": "小天狼星完成施法准备，目标关系仍保留疑问",
+          "source_asset": "media/02.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E2-02"
+          ],
+          "observeAt": 60.5
+        },
+        {
+          "id": "E2-04",
+          "scene_id": "ch2_s2_fourth_spell",
+          "story_event": "刀叉腾空",
+          "observation": "刀叉和厨房金属物件升空并悬停",
+          "source_asset": "media/actions/ch2_e10_combat.mp4",
+          "delivery": "integrated_main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E2-03"
+          ],
+          "observeAt": 61.9
+        },
+        {
+          "id": "E2-05",
+          "scene_id": "ch2_s3_name_letter",
+          "story_event": "挂坠盒闭合·后",
+          "observation": "施法后挂坠盒仍然闭合",
+          "source_asset": "media/02.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E2-04"
+          ],
+          "observeAt": 67.5
+        },
+        {
+          "id": "E2-06",
+          "scene_id": "ch2_s3_name_letter",
+          "story_event": "克利切反应",
+          "observation": "克利切的反应发生变化",
+          "source_asset": "media/02.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E2-05"
+          ],
+          "observeAt": 80.96
+        },
+        {
+          "id": "E2-07",
+          "scene_id": "ch2_s3_name_letter",
+          "story_event": "听见名字",
+          "observation": "玩家俯身听清一个名字",
+          "source_asset": "media/02.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E2-06"
+          ],
+          "observeAt": 83.12
+        },
+        {
+          "id": "E2-08",
+          "scene_id": "ch2_s3_name_letter",
+          "story_event": "信件方向",
+          "observation": "小天狼星写信，收件方向不是哈利",
+          "source_asset": "media/02.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E2-07"
+          ],
+          "observeAt": 123.37
+        }
+      ],
+      "chain": [
+        "E2-01|precedes|E2-03",
+        "E2-03|causes|E2-04",
+        "E2-04|contrasts|E2-05",
+        "E2-05|supports|E2-06",
+        "E2-06|reveals|E2-07",
+        "E2-07|leads_to|E2-08"
+      ],
+      "unknowns": [
+        "咒语是否针对挂坠盒",
+        "小天狼星真正想丢掉什么",
+        "信写给谁"
+      ],
+      "completion_signal": "确认挂坠盒没有打开且房间状态发生变化",
+      "following_scene": "ch3_s1_ministry_interview"
+    },
+    {
+      "n": 3,
+      "title": "照片",
+      "question": "谁有权决定一个人最后被怎样记住，哪些内容是事实，哪些内容只是被重复的叙述",
+      "evidence": [
+        {
+          "id": "E3-01",
+          "scene_id": "ch3_s1_ministry_interview",
+          "story_event": "官方标签",
+          "observation": "卷宗预填“已故”",
+          "source_asset": "media/03.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [],
+          "observeAt": 29.29
+        },
+        {
+          "id": "E3-02",
+          "scene_id": "ch3_s1_ministry_interview",
+          "story_event": "呈人形",
+          "observation": "补入“呈人形的”",
+          "source_asset": "media/03.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E3-01"
+          ],
+          "observeAt": 219.04
+        },
+        {
+          "id": "E3-03",
+          "scene_id": "ch3_s2_rewrite_record",
+          "story_event": "来源归属",
+          "observation": "把第一句标为“听布莱克说”",
+          "source_asset": "media/03.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E3-02"
+          ],
+          "observeAt": 306.33
+        },
+        {
+          "id": "E3-04",
+          "scene_id": "ch3_s2_rewrite_record",
+          "story_event": "未验证自述",
+          "observation": "划掉“他声称自己是彼得”",
+          "source_asset": "media/03.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E3-03"
+          ],
+          "observeAt": 414.7
+        },
+        {
+          "id": "E3-05",
+          "scene_id": "ch3_s2_rewrite_record",
+          "story_event": "证人路径",
+          "observation": "写下两位证人的住处",
+          "source_asset": "media/03.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E3-04"
+          ],
+          "observeAt": 456.62
+        },
+        {
+          "id": "E3-06",
+          "scene_id": "ch3_s2_rewrite_record",
+          "story_event": "签字副本",
+          "observation": "签字并叠好副本",
+          "source_asset": "media/03.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E3-05"
+          ],
+          "observeAt": 512.75
+        },
+        {
+          "id": "E3-07",
+          "scene_id": "ch3_s5_mirror_close",
+          "story_event": "照片小字",
+          "observation": "读照片下面的小字",
+          "source_asset": "media/03.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E3-06"
+          ],
+          "observeAt": 571.25
+        },
+        {
+          "id": "E3-08",
+          "scene_id": "ch3_s3_forbidden_forest",
+          "story_event": "现场路线",
+          "observation": "禁林、墓地、断枝和暗处移动构成一条追查路线",
+          "source_asset": "media/actions/forbidden_forest_adventure.mp4",
+          "delivery": "integrated_main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E3-05"
+          ],
+          "observeAt": 327.85
+        },
+        {
+          "id": "E3-09",
+          "scene_id": "ch3_s4_newspaper_quidditch",
+          "story_event": "公共叙述",
+          "observation": "报纸复述布莱克旧案",
+          "source_asset": "media/03.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E3-07"
+          ],
+          "observeAt": 558.83
+        },
+        {
+          "id": "E3-10",
+          "scene_id": "ch3_s4_newspaper_quidditch",
+          "story_event": "魁地奇记忆",
+          "observation": "体育版面触发魁地奇记忆",
+          "source_asset": "media/actions/quidditch_match.mp4",
+          "delivery": "integrated_main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E3-09"
+          ],
+          "observeAt": 543.95
+        },
+        {
+          "id": "E3-11",
+          "scene_id": "ch3_s5_mirror_close",
+          "story_event": "私下复核",
+          "observation": "双面镜接通但回应不完整",
+          "source_asset": "media/03.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E3-06",
+            "E3-10"
+          ],
+          "observeAt": 580.95
+        }
+      ],
+      "chain": [
+        "E3-01|qualified_by|E3-02",
+        "E3-02|sources|E3-03",
+        "E3-03|questions|E3-04",
+        "E3-04|requires|E3-05",
+        "E3-05|opens|E3-08",
+        "E3-07|contrasts|E3-09",
+        "E3-09|contextualizes|E3-10",
+        "E3-06|preserves|E3-11"
+      ],
+      "unknowns": [
+        "照片中人物的全部动机",
+        "彼得自述的真实部分",
+        "双面镜另一端没有说完的话"
+      ],
+      "completion_signal": "确认官方记录不是事实本身，禁林路线未写进卷宗，报纸只代表公共叙述",
+      "following_scene": "ch4_s1_first_letter"
+    },
+    {
+      "n": 4,
+      "title": "两封信",
+      "question": "为什么小天狼星要救一个哈利不愿意相信的人，救援要承担什么风险",
+      "evidence": [
+        {
+          "id": "E4-01",
+          "scene_id": "ch4_s1_first_letter",
+          "story_event": "第一封信",
+          "observation": "第一封信的收件人使用婚后姓",
+          "source_asset": "media/04.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [],
+          "observeAt": 68.41
+        },
+        {
+          "id": "E4-02",
+          "scene_id": "ch4_s1_first_letter",
+          "story_event": "交接",
+          "observation": "克利切亲手完成交接",
+          "source_asset": "media/04.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E4-01"
+          ],
+          "observeAt": 79.0
+        },
+        {
+          "id": "E4-03",
+          "scene_id": "ch4_s2_ron_rescue",
+          "story_event": "救援代价",
+          "observation": "罗恩中毒后躺在校医院接受救援",
+          "source_asset": "media/actions/ron_poisoning.mp4",
+          "delivery": "integrated_main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E4-02"
+          ],
+          "evidence_role": "background_cost",
+          "observeAt": 106.96
+        },
+        {
+          "id": "E4-04",
+          "scene_id": "ch4_s3_save_malfoy",
+          "story_event": "救马尔福的理由",
+          "observation": "小天狼星解释为什么要救马尔福",
+          "source_asset": "media/04.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E4-03"
+          ],
+          "observeAt": 117.12
+        },
+        {
+          "id": "E4-05",
+          "scene_id": "ch4_s4_flight_manor",
+          "story_event": "第二封信",
+          "observation": "第二封信把谈话转成出行动作",
+          "source_asset": "media/04.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E4-04"
+          ],
+          "observeAt": 194.87
+        },
+        {
+          "id": "E4-06",
+          "scene_id": "ch4_s4_flight_manor",
+          "story_event": "飞行路线",
+          "observation": "飞行镜头连接房间和马尔福庄园",
+          "source_asset": "media/actions/broom_flight.mp4",
+          "delivery": "integrated_main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E4-05"
+          ],
+          "observeAt": 232.77
+        },
+        {
+          "id": "E4-07",
+          "scene_id": "ch4_s5_slip",
+          "story_event": "窄纸条",
+          "observation": "被撕下的窄纸条提供继续行动的路线",
+          "source_asset": "media/04.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E4-06"
+          ],
+          "observeAt": 254.78
+        }
+      ],
+      "chain": [
+        "E4-01|crosses_boundary|E4-02",
+        "E4-02|opens|E4-03",
+        "E4-03|costs|E4-04",
+        "E4-04|becomes_action|E4-05",
+        "E4-05|starts|E4-06",
+        "E4-06|leads_to|E4-07"
+      ],
+      "unknowns": [
+        "第二封信的全部内容",
+        "纸条是谁撕下的",
+        "救援最终是否成功"
+      ],
+      "completion_signal": "确认救援不是替德拉科洗白，而是在危险启动后承担救人风险",
+      "following_scene": "ch5_s1_borrow_mirror"
+    },
+    {
+      "n": 5,
+      "title": "借一下",
+      "question": "旁观者什么时候应该退出，交出镜子意味着什么",
+      "evidence": [
+        {
+          "id": "E5-01",
+          "scene_id": "ch5_s1_borrow_mirror",
+          "story_event": "借镜请求",
+          "observation": "德拉科提出借镜子，但没有解释全部原因",
+          "source_asset": "media/05.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [],
+          "observeAt": 16.5
+        },
+        {
+          "id": "E5-02",
+          "scene_id": "ch5_s1_borrow_mirror",
+          "story_event": "退到门边",
+          "observation": "哈利先退到门边，让德拉科看清自己的手",
+          "source_asset": "media/05.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E5-01"
+          ],
+          "observeAt": 29.83
+        },
+        {
+          "id": "E5-03",
+          "scene_id": "ch5_s1_borrow_mirror",
+          "story_event": "镜子交接",
+          "observation": "镜子被递给纳西莎",
+          "source_asset": "media/05.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E5-02"
+          ],
+          "observeAt": 49.79
+        },
+        {
+          "id": "E5-04",
+          "scene_id": "ch5_s2_corridor_wait",
+          "story_event": "走廊等待",
+          "observation": "哈利走到走廊尽头，门内传出压低的声音",
+          "source_asset": "media/05.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E5-03"
+          ],
+          "observeAt": 87.29
+        },
+        {
+          "id": "E5-05",
+          "scene_id": "ch5_s3_unheard_sentence",
+          "story_event": "红印和未听见的句子",
+          "observation": "镜框在掌心留下红印，一句话没有被听见",
+          "source_asset": "media/05.mp4",
+          "delivery": "main_video",
+          "must_show": true,
+          "entry_condition": [
+            "E5-04"
+          ],
+          "observeAt": 106.37
+        }
+      ],
+      "chain": [
+        "E5-01|requests|E5-02",
+        "E5-02|transfers|E5-03",
+        "E5-03|requires|E5-04",
+        "E5-04|costs|E5-05"
+      ],
+      "unknowns": [
+        "德拉科没有说完的句子",
+        "纳西莎的回应",
+        "救援最终结果"
+      ],
+      "completion_signal": "确认观察者主动退出，把未听见的句子留给当事人",
+      "following_scene": null
+    }
+  ],
+  "releaseChecks": [
+    "每张 must_show 卡可达",
+    "每个推断至少回溯两张已观察卡",
+    "每个整合动作映射一个 story_event",
+    "连看模式不点击也能完成五章",
+    "归档镜头不能冒充主片"
+  ],
+  "versionNote": "v14 将新增动作直接插入五章主片文件，调查证据时间点已按物理重剪后的时间线更新。"
+}
