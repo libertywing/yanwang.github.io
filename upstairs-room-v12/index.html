@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0d10">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file: data:; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>楼上那间房 · 帷幕之外</title>
+<style>:root {
+  color-scheme:dark;
+  --ink:#090b10;
+  --paper:#fff1d2;
+  --gold:#edcc9a;
+  --text:#f7e9d1;
+  --serif:Georgia,"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;
+  --brush:KaiTi,"Kaiti SC",STKaiti,"楷体",var(--serif);
+  --sans:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+  --inset:max(5vw,env(safe-area-inset-left),env(safe-area-inset-right));
+  --edge:clamp(16px,4vh,4rem);
+  --fine:clamp(14px,1.1vw,22px);
+  --body:clamp(17px,min(1.63vw,3.1vh),2.15rem);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body,h1,h2,p,button{margin:0}
+html{background:var(--ink)}
+body{color:var(--text);font:var(--body)/1.6 var(--serif);overflow-x:hidden}
+button,input,label{touch-action:manipulation;cursor:pointer}
+button{
+  display:inline-flex;align-items:center;justify-content:center;gap:.62em;min-height:48px;min-width:48px;
+  font:inherit;line-height:1.45;letter-spacing:.08em;color:inherit;background:none;
+  padding:0;border:0;transition:color .16s,background-color .16s,box-shadow .16s,transform .16s;
+}
+button:hover{color:white}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,body.pad button:focus,body.pad input:focus{outline:3px solid #ffdd97;outline-offset:3px}
+svg{width:1.25em;height:1.25em;display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.55;flex-shrink:0;pointer-events:none}
+.symbols{position:absolute;width:0;height:0}
+.icon{border-radius:50%;width:max(48px,2.8em);aspect-ratio:1;font-size:clamp(17px,1.35vw,25px)}
+.icon:hover{background-color:#f4daaa22;box-shadow:inset 0 0 0 1px #f8d79777}
+#menu{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;
+  min-height:100vh;min-height:100svh;min-height:100dvh;
+  padding:max(var(--edge),env(safe-area-inset-top)) var(--inset) max(var(--edge),env(safe-area-inset-bottom));
+  text-shadow:0 2px 9px #000,0 0 22px #08060688;
+}
+#art,#art:before,#art:after{position:absolute;inset:0;pointer-events:none}
+#art{overflow:hidden;z-index:-2;background:radial-gradient(ellipse at 20% 48%,#211917 0%,#0c0d11 47%,#090c11);--image:url(assets/cover.jpg);--x:50%}
+#art:before{
+  content:"";left:23%;right:-10%;background:var(--image) var(--x) 38%/cover no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 36%);
+  mask-image:linear-gradient(90deg,transparent,#000 36%);
+}
+#art:after{
+  content:"";background:
+    linear-gradient(0deg,#07090df7,#090a0ead 12%,transparent 38%,transparent 82%,#0a0b1055),
+    linear-gradient(90deg,#090b1055,#100f12b0 33%,transparent 56%,transparent 88%,#080b112e);
+}
+#menu:not([data-view=home]) #art:before{left:24%;right:-4%;background-position:var(--x) 36%}
+#menu:not([data-view=home]) #art:after{background:linear-gradient(0deg,#07090dfc 0%,#090a0e80 20%,transparent 72%,#08080c66),linear-gradient(90deg,#0b0c11d6,#110f12a6 34%,transparent 75%)}
+#menu[data-view=shelf] #art:after{background:linear-gradient(0deg,#07090dff,#08090da3 29%,#08090d20 73%,#08080c44),linear-gradient(90deg,#0d0c11dd 2%,#100e11ba 37%,transparent 72%)}
+#menu header,#menu footer,.top,.bottom,.options,.modes,.actions,.facts,.eyebrow,.subtle,#brand{display:flex;align-items:center}
+#menu header,#menu footer{justify-content:space-between;gap:1em;font-size:var(--fine)}
+#brand{color:var(--gold);letter-spacing:.42em;gap:.82em;font-family:var(--brush);font-size:max(16px,1.21em)}
+#brand svg{width:2.1em;height:2.1em}
+.options{gap:clamp(3px,.5vw,.8em)}
+#menu .options{margin-right:-.55em}
+.subtle{color:#f4e3c7;text-shadow:0 1px 7px #08070a;font-size:clamp(16px,1.26vw,26px);gap:.65em;white-space:nowrap}
+.subtle svg{color:var(--gold);transition:transform .2s}
+.subtle:hover svg{transform:translateX(-2px);color:white}
+.view{align-self:flex-start;margin-block:clamp(1.2rem,4.5vh,6rem);margin-left:3.1vw;max-width:100%;animation:arrive .28s ease-out both}
+@keyframes arrive{from{opacity:.02;transform:translateY(5px)}to{opacity:1;transform:none}}
+.eyebrow{font:500 var(--fine)/1.62 var(--serif);letter-spacing:.18em;color:var(--gold);gap:1.05em}
+.eyebrow span{height:1px;width:2.8em;background:linear-gradient(90deg,#d9b47555,#ebca91 40% 60%,#d9b47555);position:relative}
+.eyebrow span:before{content:"";position:absolute;inset:50% auto auto 50%;width:.33em;height:.33em;transform:translate(-50%,-50%) rotate(45deg);background:#edcb91}
+h1,h2{font-family:var(--brush);font-weight:400;line-height:1.22;color:var(--paper);letter-spacing:.075em}
+h1{font-size:clamp(3.4rem,min(7.22vw,13vh),12rem);margin:.23em 0 .28em -.052em;white-space:nowrap;text-shadow:0 .025em .15em #100802cc,0 .025em .6em #efbd6345}
+.prologue,#previewText,#chapterIntro{font:var(--body)/1.87 var(--brush);color:#fff1d9;letter-spacing:.015em;text-wrap:pretty}
+.actions{gap:clamp(23px,3.1vw,4.5rem);margin-top:clamp(1.45rem,4.8vh,4.7rem)}
+.primary{
+  position:relative;white-space:nowrap;font:500 clamp(16px,1.31vw,28px)/1.4 var(--serif);color:#291809;text-shadow:0 1px 0 #fff5d96e;
+  padding:.75em 1.65em;letter-spacing:.1em;border-radius:2px;min-width:9.9em;
+  background:linear-gradient(107deg,#f9e6bf,#e9c289 67%,#dca869);
+  box-shadow:inset 0 0 0 1px #ffecbc9a,0 .25em 1.65em #0d050775;
+}
+.primary:before{content:"";pointer-events:none;position:absolute;inset:-4px;border:1px solid #f5d39488;border-radius:4px}
+.primary:hover{color:#261303;background:linear-gradient(107deg,#fff1d0,#ffd695 80%,#f2ba77);box-shadow:0 0 1.7em #ffc75b3a}
+.primary:focus-visible,body.pad .primary:focus{outline-offset:6px}
+.primary svg{width:1em;height:1em}
+.bookmark{font-size:var(--fine);letter-spacing:.06em;margin-top:1.4em;color:#f1d6a6;font-variant-numeric:tabular-nums}
+.modes{gap:1.6em}
+.modes button{color:#d3c6b5;position:relative;font-size:1.12em}
+.modes button:after{content:"";position:absolute;inset:auto 0 .1em;height:1px;transform:scaleX(0);background:var(--gold);transition:transform .18s}
+.modes button[aria-pressed=true],.modes button:hover{color:#ffe2ac}
+.modes button[aria-pressed=true]:after{transform:scaleX(1)}
+#hint{color:#f0e2cf;letter-spacing:.045em;border-left:1px solid #caaa7455;padding-left:1.65em}
+.facts{gap:1.7em;letter-spacing:.075em;color:#e6d8c4}
+.facts span+span{color:#dac6a7}
+#shelf{width:100%;margin-left:0;display:grid;grid-template-columns:42% 46%;gap:12%;align-items:center;padding:0 2.8vw}
+#shelf h2,#end h2{margin:.22em 0;font-size:clamp(2.4rem,min(5.6vw,9.5vh),8rem)}
+#shelf .contents h2{font-size:clamp(1.8rem,min(3vw,5.7vh),4.5rem);margin:0 0 .62em}
+#chapters{border-top:1px solid #e9c7935c}
+.row{
+  display:grid;position:relative;grid-template-columns:1.25em 4.5em 1fr auto;gap:.6em;text-align:left;
+  width:100%;border-bottom:1px solid #ebca912e;min-height:max(48px,min(9.7vh,6.9vw));
+  padding:.38em .65em .38em .13em;color:var(--text);font-size:var(--fine);letter-spacing:.08em;
+}
+.row b{font:normal clamp(20px,min(2.2vw,4.3vh),3.25rem) var(--brush)}
+.row .num{color:var(--gold);white-space:nowrap}
+.row .mark{display:block;width:.51em;height:.51em;justify-self:center;transform:rotate(45deg);border:1px solid #ddbd8e88}
+.row[aria-pressed=true],.row:hover{background:linear-gradient(90deg,#f2c98512,#f6c7891e,transparent);color:#ffe4ae}
+.row[aria-pressed=true] .mark{background:#ffdaa0;border-color:var(--gold);box-shadow:0 0 .85em #ffce72}
+.row .clock{font-variant-numeric:tabular-nums;color:#efdfc3;letter-spacing:.06em}
+.row .line{inset:auto auto -1px 0;position:absolute;height:2px;background:#f2ca8b}
+.preview{align-self:end}
+#detail{animation:arrive .25s ease both}
+#chapterIntro{max-width:22em;white-space:pre-line;text-shadow:0 1px 4px #080405,0 0 1.3em #080405}
+.preview .actions{margin-top:clamp(18px,3.2vh,4rem)}
+.preview .primary{padding-inline:1em}
+.auto{display:inline-flex;align-items:center;position:relative;gap:.65em;min-height:48px;margin-top:.82em;letter-spacing:.05em;font-size:var(--fine)}
+.auto input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
+.auto span{color:#ffdfa8;display:inline-grid;place-items:center;border:1px solid #e9c386b0;width:1.12em;height:1.12em;background:#0e090775}
+.auto svg{width:1em;height:1em;visibility:hidden}
+.auto input:checked+span svg{visibility:visible}
+.auto input:focus-visible+span,body.pad .auto input:focus+span{outline:2px solid #ffe0a8;outline-offset:3px}
+#previewText{max-width:20em}
+
+/* The film fills the viewport. The action sits inside the 16:9 frame, below the captions. */
+#theater{
+  position:fixed;inset:0;display:grid;place-items:center;background:#040507;isolation:isolate;user-select:none;
+  --button:clamp(48px,3.8vw,70px);
+  --bar-top:calc(var(--button) + max(2.2vh,env(safe-area-inset-top)));
+  --bar-bottom:calc(var(--button) + max(2.2vh,env(safe-area-inset-bottom)));
+  --above:0px;--below:0px;
+}
+/* While reading, both the film and its objects stay inside the clear area between the controls. */
+#theater.reading:not(.waiting){--above:var(--bar-top);--below:var(--bar-bottom)}
+#film{position:absolute;inset:var(--above) 0 var(--below);width:100%;height:calc(100% - var(--above) - var(--below));object-fit:contain;cursor:pointer}
+#frame{
+  position:absolute;left:50%;top:calc((100% + var(--above) - var(--below)) / 2);transform:translate(-50%,-50%);
+  width:min(100vw,calc((100vh - var(--above) - var(--below)) * 16 / 9));
+  width:min(100vw,calc((100dvh - var(--above) - var(--below)) * 16 / 9));
+  aspect-ratio:16/9;pointer-events:none;z-index:2
+}
+#cutaway{position:absolute;inset:var(--above) 0 var(--below);width:100%;height:calc(100% - var(--above) - var(--below));object-fit:contain;z-index:1;opacity:0;pointer-events:none;transition:opacity .22s ease;filter:saturate(.92) contrast(1.04)}
+#cutaway.on{opacity:1}
+#sceneTag{position:absolute;left:clamp(16px,3vw,42px);right:auto;top:calc(var(--above) + 18px);z-index:4;display:none;padding:.58em .9em;border:1px solid #e9c793b8;background:#160b09e8;color:#ffe8b6;font:600 clamp(13px,1.1vw,19px)/1.25 var(--sans);letter-spacing:.06em;box-shadow:0 4px 18px #0008;pointer-events:none}
+#sceneTag.on{display:block}
+#spellBeam{position:absolute;inset:0;z-index:2;display:none;pointer-events:none;overflow:hidden}
+#spellBeam.on{display:block}
+#spellBeam .ray,#spellBeam .core{position:absolute;left:52%;top:41%;width:55%;transform-origin:left center;transform:rotate(9deg);border-radius:999px}
+#spellBeam .ray{height:1.65%;background:linear-gradient(90deg,transparent 0%,#ff241480 12%,#ff5a2cf0 39%,#ffd0a8 52%,#ff331ad9 72%,transparent 100%);filter:blur(7px) drop-shadow(0 0 18px #ff2b13);opacity:.82;animation:spellPulse .55s ease-in-out infinite alternate}
+#spellBeam .core{height:.34%;background:linear-gradient(90deg,transparent,#ffb38c 30%,#fff0d0 52%,#ff3a1e 74%,transparent);filter:drop-shadow(0 0 6px #ff3a1e);opacity:.95;animation:spellPulse .42s ease-in-out infinite alternate-reverse}
+#spellBeam .spark{position:absolute;width:.62%;aspect-ratio:1;border-radius:50%;background:#ffd5a1;box-shadow:0 0 .45em .16em #ff3a1e,0 0 1.4em #ff7a42;opacity:0;animation:spellSpark .92s ease-out infinite}
+#spellBeam .s1{left:57%;top:43%;animation-delay:-.18s}
+#spellBeam .s2{left:61%;top:46%;animation-delay:-.54s}
+#spellBeam .s3{left:65%;top:40%;animation-delay:-.72s}
+#spellBeam .s4{left:70%;top:47%;animation-delay:-.36s}
+@keyframes spellPulse{from{opacity:.52}to{opacity:1}}
+@keyframes spellSpark{0%,100%{opacity:0;transform:translate(0,0) scale(.35)}18%{opacity:1}70%{opacity:.72;transform:translate(1.8vw,-2.5vh) scale(1)}}
+#brass{position:absolute;transform:translate(-50%,-50%);width:9.5%;height:auto;aspect-ratio:130/98;filter:drop-shadow(.26em .32em .22em #240c02bd);pointer-events:none}
+#target{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);min-height:56px;min-width:56px}
+#target[data-shape=line]:before{width:max(100%,64px);height:max(100%,64px)}
+#target:before,#target:after{content:"";position:absolute;inset:50% auto auto 50%;width:1.65em;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #ffe0a1ab;border-radius:50%;box-shadow:0 0 6px #41170655,inset 0 0 8px #27170872}
+#target:after{width:.42em;transform:translate(-50%,-50%) rotate(45deg);background:#ffe4ab;border-radius:1px;box-shadow:0 0 .5em #fedb8b;transition:transform .2s}
+#target:hover:after{transform:translate(-50%,-50%) rotate(135deg) scale(1.3)}
+#target[data-shape=line]{min-height:64px;min-width:64px;border-bottom:0;transform:translate(-50%,-50%) rotate(.55deg)}
+#target[data-shape=line]:after{display:block;left:50%;top:50%;width:100%;height:max(2px,.14em);background:#86331ebd;border:0;box-shadow:none;transform:translate(-50%,-50%);pointer-events:none}
+#target[data-shape=line]:before{display:none}
+#target[data-shape=line]:hover{background-color:#f2d35c35;border-color:#6b2619}
+#target[data-shape=line].strike.chosen{opacity:1;border-color:transparent}
+#target[data-shape=line].strike.chosen:after{
+  display:block;left:0;top:49%;width:100%;height:max(2px,.14em);background:#852811;box-shadow:none;
+  border:none;transform:rotate(-1.3deg);transform-origin:left;animation:crossout .19s ease-out both
+}
+@keyframes crossout{from{transform:rotate(-1.3deg) scaleX(0)}to{transform:rotate(-1.3deg) scaleX(1)}}
+#inscription{display:none}
+#target[data-shape=mirror]{
+  background:linear-gradient(133deg,#57351e 0%,#e6bd74 14%,#6e431f 37%,#e8c581 52%,#885630 81%,#edce84 92%,#67411d);
+  transform:translate(-50%,-50%) rotate(-4deg);border-radius:8%;box-shadow:0 .3em .26em #1c0b04e3,0 1.1em 2em #1e0c09b7;
+  transition:transform .22s,box-shadow .22s;
+}
+#target[data-shape=mirror]:hover{transform:translate(-50%,-52%) rotate(-2deg);box-shadow:0 .3em .4em #1c0b04e3,0 1.3em 2.2em #1e0c09c2}
+#target[data-shape=mirror]:before{inset:1.45%;aspect-ratio:auto;width:auto;transform:none;border-radius:7.3%;border:1.4px dotted #543319;box-shadow:none}
+#target[data-shape=mirror]:after{display:none}
+#target[data-shape=mirror] #inscription{
+  position:absolute;inset:3.55%;display:grid;align-content:center;justify-items:center;border-radius:5.4%;
+  outline:2px solid #21160e;outline-offset:-1px;box-shadow:0 0 0 1px #6b3c18,inset 1px 1px 10px #271608;
+  background:linear-gradient(137deg,#4c3725,#2a1f16 24%,#58371f 49%,#201810 77%,#372518);
+  font:clamp(14px,min(2.16vw,3.84vh),3.9rem)/1.48 var(--brush);color:#ffdb93;text-shadow:0 1px 1px #090402;
+}
+#inscription:before{content:"";position:absolute;inset:5.2%;border:3px double #ebd09747}
+#inscription svg{width:1.4em;height:1.4em;margin-bottom:.46em}
+#inscription small{margin-top:.7em;margin-left:2em;font-size:max(14px,.69em)}
+#target.chosen{opacity:0;transition:opacity .21s,transform .21s;pointer-events:none}
+#target[data-shape=mirror].chosen{transform:translate(-50%,-58%) perspective(35em) rotateY(80deg)}
+#target[data-shape=slip]{
+  transform:translate(-50%,-50%) rotate(-7deg);background:linear-gradient(85deg,#b99566,#f7e1b7 13%,#eed1a4 49%,#c59f6c 50%,#ecd2a8 52%,#e3c597);
+  box-shadow:0 4px 12px #1c0908aa,inset .06em .05em .4em #9e612cac;clip-path:polygon(0 3%,19% 0,22% 8%,25% 1%,40% 2%,44% 9%,48% 3%,61% 4%,76% 0,92% 6%,98% 1%,100% 5%,100% 100%,0 99%)
+}
+#target[data-shape=slip]:before{width:10%;border-color:#97613799;box-shadow:none}
+#target[data-shape=slip]:after{transform:translate(-50%,-50%) rotate(45deg);background:#835331;border-color:#835331}
+#target[data-shape=slip].chosen{transform:translate(-50%,-77%) rotate(-4deg)}
+#newsprint{display:none}
+#target[data-shape=press]{transform:translate(-50%,-50%) rotate(-4deg);box-shadow:.16em .15em #b29771,.05em .25em #ddc79f,.26em .45em 1.1em #180b05d1}
+#target[data-shape=press]:before,#target[data-shape=press]:after{display:none}
+#target[data-shape=press] #newsprint{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:5%;
+  padding:4% 8%;color:#342218;background:linear-gradient(106deg,#d5b583,#efdbb5 23%,#e9cfa2 48%,#baa07b 49%,#f1dfbb 51%,#d3af7b);
+  box-shadow:inset 0 0 1em #673e1555;font-family:var(--serif);text-shadow:none;
+}
+#newsprint small{font-size:max(14px,min(1.45vw,2.57vh));letter-spacing:.5em}
+#newsprint strong{border-block:3px double #5c432d;font-size:min(4.66vw,8.28vh);line-height:1.35;letter-spacing:.16em}
+#newsprint i{height:21%;background:repeating-linear-gradient(#513d27a6 0 1px,transparent 1px .29em)}
+#target[data-shape=press].chosen{transform:translate(-55%,-50%) perspective(30em) rotateY(66deg)}
+#draw{display:none}
+#target[data-shape=hook]{border:2px dashed #70391397;cursor:crosshair;background:#f7cb6633}
+#target[data-shape=hook]:before,#target[data-shape=hook]:after{display:none}
+#target[data-shape=hook] #draw{
+  display:block;position:absolute;transform:translate(-50%,-50%) rotate(-6deg);
+  width:26%;height:auto;aspect-ratio:1;stroke:#54210b8c;stroke-width:5;
+}
+#target[data-shape=hook].chosen{opacity:1;background:transparent;border-color:transparent}
+#target[data-shape=hook].chosen #draw{stroke:#491807}
+#target[data-shape=hook].chosen path{stroke-dasharray:1;animation:hand .23s ease both}
+@keyframes hand{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#target.resting{animation:place .22s ease-in both;pointer-events:none}
+@keyframes place{from{opacity:.07;transform:translate(-50%,-60%) perspective(35em) rotateX(55deg)}to{opacity:1;transform:translate(-50%,-50%) rotate(-4deg)}}
+#theater.waiting .bottom{visibility:hidden}
+#theater.waiting #film{cursor:default}
+#gate{position:absolute;inset:auto max(5%,env(safe-area-inset-right)) 4.6% 5%;display:flex;justify-content:flex-end;align-items:center}
+.gesture{
+  position:relative;pointer-events:auto;color:#ffe5b1;text-shadow:0 1px 2px #090405;
+  font:400 clamp(17px,min(2.05vw,3.65vh),3.25rem)/1.45 var(--brush);
+  letter-spacing:.07em;gap:.74em;padding:.4em 1.04em;background:#130f0df2;
+  border-block:1px solid #e7c18db0;box-shadow:0 4px 22px #0502027d;
+  animation:arrive .2s ease-out both;
+}
+.gesture:before,.gesture:after{content:"";position:absolute;width:.22em;height:.22em;background:currentColor;top:50%;transform:translateY(-50%) rotate(45deg)}
+.gesture:before{left:-.1em}.gesture:after{right:-.1em}
+.gesture:hover{color:#fff4d9;background:#261b13fa;box-shadow:0 .2em 1.4em #e5b36e33}
+.gesture svg{color:var(--gold);width:1.38em;height:1.38em;transition:transform .2s}
+.gesture:hover svg{transform:scale(1.12)}
+.gesture.done{animation:done .28s ease both;pointer-events:none}
+@keyframes done{to{opacity:0;transform:translateY(-3px)}}
+.done[data-kind=turn] svg{transform:rotate(145deg)}
+.done[data-kind=fold] svg,.done[data-kind=mirror] svg{transform:perspective(4em) rotateY(160deg)}
+.done[data-kind=ink] svg{transform:translate(.47em,-.18em) rotate(-15deg)}
+.done[data-kind=knock] svg{transform:rotate(-26deg) translateY(.27em)}
+.done[data-kind=give] svg{transform:translate(.5em,-.16em)}
+.done[data-kind=hold] svg{transform:translateY(.16em) scale(.83)}
+.done[data-kind=listen] svg{transform:scale(1.38)}
+#controls{position:absolute;inset:0;z-index:1;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;font-size:var(--fine);transition:opacity .15s;text-shadow:0 1px 4px #040304}
+#theater.idle,#theater.idle #film{cursor:none}
+#theater.idle #controls{opacity:0;transition:opacity .4s}
+#theater:not(.idle) #controls :is(button,input){pointer-events:auto}
+.top,.bottom{padding-inline:var(--inset);gap:1.45em}
+.top{padding-top:max(1.7vh,env(safe-area-inset-top));padding-bottom:2.8vh;background:linear-gradient(#020408da,transparent)}
+.top .options{margin-left:auto;gap:1em}
+.top .subtle{font-size:1.1em}
+#playingTitle{letter-spacing:.08em;color:#f3d9ac}
+#mode,#autoPlay{font-size:max(14px,1em);text-shadow:inherit}
+#autoPlay{margin-inline:.3em}
+#autoPlay:before{content:"";width:.58em;height:.58em;border:1px solid #edcd93;transform:rotate(45deg)}
+#autoPlay[aria-pressed=true]:before{background:#edcd93}
+.bottom{padding-bottom:max(1vh,env(safe-area-inset-bottom));background:linear-gradient(transparent,#040505cf)}
+.bottom time{font-variant-numeric:tabular-nums}
+.track{position:relative;flex:1;min-width:48px;height:48px}
+#seek{display:block;appearance:none;-webkit-appearance:none;position:relative;width:100%;height:48px;margin:0;background:linear-gradient(to right,#f3c485 var(--played,0%),#f4e1c785 var(--played,0%)) center/100% 3px no-repeat;touch-action:none}
+#seek::-webkit-slider-thumb{appearance:none;width:.88em;height:.88em;border-radius:50%;background:#ffe2ac}
+#seek::-moz-range-thumb{width:.88em;height:.88em;border-radius:50%;background:#ffe2ac;border:0}
+#markers{position:absolute;inset:0;pointer-events:none}
+#markers i{position:absolute;top:50%;width:.44em;height:.44em;background:#ffe5ac;box-shadow:0 0 3px #070505;transform:translate(-50%,-50%) rotate(45deg)}
+#controls .icon{width:var(--button)}
+#theater.reading :is(.top,.bottom){background:none}
+#status{position:absolute;padding:.5em 1em;background:#0e0d10ee;font:var(--body) var(--brush);letter-spacing:.1em}
+#failure{position:absolute;inset:0;z-index:3;background:#0b0d12;display:grid;align-content:center;justify-items:center;text-align:center;padding:5vw}
+#failure p{font-size:max(16px,var(--fine));margin-top:1.35em}
+#archive.view{width:min(1180px,100%);margin:clamp(1rem,4vh,4rem) auto 0;padding:0 2.8vw;align-self:stretch}
+#archiveHead{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:1.2rem}
+#archiveHead h2{font-size:clamp(2.2rem,min(5vw,8vh),6rem)}
+#archiveIntro{max-width:46rem;color:#eadbc2;font:var(--fine)/1.6 var(--brush);letter-spacing:.03em}
+#archiveLayout{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(300px,.87fr);gap:1.4rem;align-items:start}
+#archivePlayer{width:100%;aspect-ratio:16/9;background:#030406;border:1px solid #e7c79355;box-shadow:0 1rem 3rem #0008;object-fit:contain}
+#archiveMeta{margin-top:.65rem;color:#f4ddaf;font-size:var(--fine);letter-spacing:.04em}
+#archiveNote{margin-top:.2rem;color:#dbc9ac;font:clamp(15px,1.05vw,19px)/1.55 var(--brush);min-height:2.9em}
+#actionFilters{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.65rem}
+.archiveFilter{border:1px solid #e5c18b66;padding:.28em .72em;min-height:38px;color:#e8d5b7;font-size:clamp(14px,1vw,18px);letter-spacing:.04em}
+.archiveFilter[aria-pressed=true],.archiveFilter:hover{background:#e8c0831c;color:#ffe8bb;border-color:#efcb8c}
+#actionCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;max-height:min(54vh,540px);overflow:auto;padding:.2rem .25rem .3rem 0}
+.actionCard{display:block;text-align:left;padding:.68rem .72rem;min-height:86px;border:1px solid #e2c18a38;background:linear-gradient(135deg,#211a17b8,#0d0e12c4);box-shadow:inset 0 0 0 1px #0004}
+.actionCard:hover,.actionCard[aria-current=true]{border-color:#efcc907d;background:linear-gradient(135deg,#4b30205c,#17131ad1);color:#fff0ca}
+.actionCard strong{display:block;font:normal clamp(17px,1.2vw,22px)/1.3 var(--brush);letter-spacing:.04em}
+.actionCard small{display:block;margin-top:.28rem;color:#cbbda6;font:12px/1.35 var(--sans);letter-spacing:.02em}
+@media(max-width:760px){#archive.view{padding:0 1.8vw;margin-top:1rem}#archiveHead{display:block}#archiveHead .subtle{margin-top:.55rem}#archiveLayout{grid-template-columns:1fr;gap:1rem}#actionCards{max-height:none;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){#actionCards{grid-template-columns:1fr}.archiveFilter{min-height:42px}}
+
+@media(max-width:1100px),(max-height:600px){
+  .facts{gap:.8em}.modes{gap:1em}#hint{padding-left:1em}
+  #shelf{padding:0 1.8vw;grid-template-columns:43% 49%;gap:8%}
+  .row{gap:.38em;grid-template-columns:1.2em 3.8em 1fr auto}
+  .row b{letter-spacing:0}
+  .actions{gap:1.4em}
+}
+@media(max-width:880px),(max-height:560px){
+  :root{--edge:2vh}
+  .facts span+span{display:none}
+  .primary{min-width:8em;padding-inline:1em}.preview .primary{min-width:7em}
+  .top,.bottom{gap:.95em}.top .options{gap:.4em}
+  #shelf{padding:0;grid-template-columns:44% 50%;gap:6%}
+  .preview .actions{gap:1.12em}
+  #chapterIntro{font-size:17px;line-height:1.65}
+  #gate{bottom:3.4%}
+  .gesture{padding:.28em .85em;min-height:48px}
+}
+@media(max-width:650px),(max-height:450px){
+  #hint{display:none}
+  #playingTitle{display:none}
+  .top .options{gap:.1em}
+  .top,.bottom{padding-block:0}
+  .top{padding-top:env(safe-area-inset-top)}
+  .bottom{padding-bottom:env(safe-area-inset-bottom)}
+  #autoPlay{font-size:14px;letter-spacing:0;margin:0 .35em}
+  #autoPlay:before{display:none}
+}
+@media(max-width:365px){
+  #autoPlay{display:none}
+  .bottom{gap:.55em}
+}
+@media(max-height:555px) and (orientation:landscape){
+  :root{--edge:1vh;--body:16px}
+  .view{margin-block:1.5vh;margin-left:1.5vw}
+  .eyebrow{font-size:14px}
+  .prologue{font-size:16px;line-height:1.58;letter-spacing:0}
+  .actions{margin-top:3.8vh}
+  h1{font-size:min(7.65vw,12.7vh);margin:.12em 0}
+  #shelf .contents h2{display:none}
+  #shelf h2{font-size:34px}
+  .row{padding:.12em;min-height:max(48px,11.2vh);grid-template-columns:1.15em 3.86em 1fr auto}
+  .row b{font-size:19px}.row .clock{letter-spacing:0}
+  .primary{padding:.32em 1em}
+  .auto{margin-top:.24em}
+  .bookmark{margin-top:.4em}
+  #chapterIntro{font-size:16px;line-height:1.55}
+  #gate{bottom:1.6%}
+  .gesture{font-size:16px;padding:.1em .8em;background:transparent;border:none;box-shadow:none}
+  .gesture:before{inset:50% 0 auto;width:auto;height:2.45em;transform:translateY(-50%);background:#100d0df2;border-block:1px solid #edcc9acc;z-index:-1}
+  .gesture:after{display:none}
+  .gesture:hover{background:none;box-shadow:none}
+}
+@media(max-height:395px) and (orientation:landscape){
+  #gate{bottom:0}
+  #shelf{margin-block:0}
+  #menu[data-view=shelf]{padding-block:0}
+  #menu[data-view=shelf] footer{position:absolute;right:calc(var(--inset) + 8.1rem);top:0}
+  #menu[data-view=shelf] footer .facts{display:none}
+  #shelf .actions{margin-top:2.4vh;gap:.86em}
+  #shelf .primary{padding-inline:.56em}
+  #shelf .subtle svg{display:none}
+  .auto{margin-top:.06em}
+}
+@media(max-width:650px) and (orientation:landscape){
+  .row{grid-template-columns:1em 1fr auto}
+  .row .num{display:none}
+  #menu[data-view=shelf] footer{right:calc(var(--inset) + 6.4rem)}
+  .auto{margin-top:0}
+  .prologue{font-size:15px}
+}
+@media(max-aspect-ratio:1/1){
+  :root{--edge:max(1.95vh,12px);--inset:max(6.5vw,env(safe-area-inset-left),env(safe-area-inset-right));--body:clamp(16px,3.96vw,26px)}
+  #menu{justify-content:flex-end}
+  #menu header{align-self:stretch;margin-bottom:auto}
+  #menu #art:before,#menu:not([data-view=home]) #art:before{
+    inset:0 0 42%;background-position:var(--x) 35%;mask-image:linear-gradient(0deg,transparent,#000 45%);
+    -webkit-mask-image:linear-gradient(0deg,transparent,#000 45%);
+  }
+  #menu #art:after,#menu:not([data-view=home]) #art:after{background:linear-gradient(0deg,#07090df7 0%,#0b0c0fbc 41%,transparent 72%,#02050980)}
+  #art{background:#0e0e10}
+  .view{margin-left:0;width:100%;margin-block:30vh clamp(2.2rem,7.2vh,7rem);margin-top:29svh}
+  h1{font-size:clamp(42px,12vw,98px);margin:.28em 0}
+  .eyebrow{gap:.72em;letter-spacing:.12em}
+  .eyebrow span{width:1.85em}
+  .prologue,#chapterIntro,#previewText{line-height:1.78;letter-spacing:0}
+  .actions{margin-top:clamp(1.45rem,4.1vh,2.55rem);gap:max(19px,6.5vw)}
+  .bookmark{margin-top:1.16em}
+  .primary{min-width:8.7em}
+  .facts{gap:.28em;flex-direction:column;align-items:flex-end;font-size:14px;letter-spacing:.045em}
+  .facts span+span{display:block}
+  #hint{display:none}
+  #shelf{display:flex;flex-direction:column-reverse;margin-block:clamp(76px,12svh,13rem) 2.8vh;gap:1.6vh}
+  #shelf h2{font-size:clamp(28px,8.5vw,60px);margin:.1em 0}
+  #shelf .contents h2{display:none}
+  .contents,.preview{width:100%}
+  .preview{position:relative;display:grid;align-items:center;grid-template-columns:auto 1fr;gap:.6em 1em}
+  #detail{grid-column:1/-1;min-height:7.5em;display:flex;flex-direction:column;justify-content:end}
+  #chapterIntro{font-size:var(--body);min-height:3.1em;line-height:1.55}
+  .preview .actions{margin:0;gap:1.5em}
+  .preview .actions:has(#restart:not([hidden])){grid-column:1/-1}
+  .preview .auto{white-space:nowrap;margin:0}
+  .preview:has(#restart:not([hidden])) .auto{grid-column:1/-1;margin-top:-.45em}
+  #menu[data-view=shelf] #art:before{bottom:54%}
+  #menu[data-view=shelf] #art:after{background:linear-gradient(0deg,#08090d 0%,#0d0c10de 55%,#0b0a1080 73%,#07090d40 84%,#08080c77)}
+  .row{grid-template-columns:1.6em 4.5em 1fr auto;min-height:max(48px,6.45svh);padding:.38em .4em .38em .05em}
+  .row b{font-size:clamp(19px,5.7vw,32px)}
+  .top{padding-top:max(2.2vh,env(safe-area-inset-top))}
+  .bottom{padding-bottom:max(2.2vh,env(safe-area-inset-bottom))}
+  #gate{inset:calc(100% + min(4vh,21px)) 0 auto;justify-content:center}
+  .gesture{max-width:90%;line-height:1.58;font-size:clamp(17px,4.9vw,27px);padding-block:.5em}
+  #target[data-shape=mirror]{width:auto!important;height:54%!important;aspect-ratio:1}
+  #target[data-shape=mirror] #inscription{font-size:clamp(14px,3.25vw,21px);line-height:1.4;letter-spacing:0}
+  #inscription svg{display:none}
+  #inscription small{margin:.33em 0 0}
+}
+@media(max-width:380px){#inscription small{display:none}}
+@media(max-width:370px) and (orientation:portrait){
+  :root{--inset:max(5vw,env(safe-area-inset-left),env(safe-area-inset-right))}
+  .actions,.preview .actions{gap:1.05em}
+  .view{margin-bottom:3.3vh;margin-top:23svh}
+  .prologue{line-height:1.65}
+  .primary{min-width:7em;padding-inline:.67em}
+  #shelf{margin-top:3.5rem}
+  .preview{gap:.35em .4em}
+}
+/* A single upper rail leaves every line of the burned-in captions visible, including on short phones. */
+@media (orientation:landscape) and (min-width:550px) {
+  #theater{--bar-top:calc(var(--button) + max(1.1vh,env(safe-area-inset-top)) + 1.1vh);--bar-bottom:0px}
+  #controls{
+    height:var(--bar-top);padding:max(1.1vh,env(safe-area-inset-top)) var(--inset) 1.1vh;
+    display:flex;flex-direction:row;align-items:center;gap:clamp(.7em,1.6vw,2.5em);
+    background:linear-gradient(#020408dc,#0204088c 65%,transparent)
+  }
+  .top{display:contents}
+  .top .options{order:2;margin-left:0}
+  .bottom{flex:1;order:1;min-width:0;padding:0;background:none;gap:.8em}
+  #theater.reading #controls{background:none}
+}
+@media (orientation:landscape) and (max-width:1100px){
+  #playingTitle{display:none}
+}
+@media (orientation:landscape) and (max-width:710px){
+  #duration{display:none}
+  #controls,.bottom{gap:.4em}
+  #backToShelf span{display:none}
+}
+@media (orientation:landscape) and (max-width:619px){
+  #autoPlay{display:none}
+}
+@media (orientation:landscape) and (max-width:549px){
+  #theater{--bar-top:calc(2 * var(--button) + env(safe-area-inset-top));--bar-bottom:0px}
+  #controls{justify-content:flex-start}
+  .bottom{background:linear-gradient(#02040888,transparent);padding-block:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <symbol id="sigil" viewBox="0 0 56 56">
+    <circle cx="28" cy="28" r="20" stroke-width=".8"/>
+    <circle cx="28" cy="28" r="17" stroke-width=".7" stroke-dasharray="1 2"/>
+    <path d="M28 1Q30 26 55 28Q30 30 28 55Q26 30 1 28Q26 26 28 1Z" stroke-width="1.1"/>
+    <path d="m13 13 30 30m0-30L13 43" stroke-width=".7"/>
+    <path fill="currentColor" stroke="none" d="m28 18 2.2 7.8L38 28l-7.8 2.2L28 38l-2.2-7.8L18 28l7.8-2.2Z"/>
+  </symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 3v18l15-9Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16" stroke-width="3" stroke-linecap="butt"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-2v14c3.5 0 7 .2 10 2 3-1.8 6.5-2 10-2V4c-4 0-7 0-10 2v14"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7m-7-7h17"/></symbol>
+  <symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.2 7M4 4v6h6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+  <symbol id="loud" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Zm12-1a5.5 5.5 0 0 1 0 8m3-11a9 9 0 0 1 0 14"/></symbol>
+  <symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Zm13 0 6 6m0-6-6 6"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6" stroke-width="2"/></symbol>
+  <symbol id="turn" viewBox="0 0 32 32"><path d="M5 5h22v14l-8 8H5Zm14 22v-8h8M10 11h12m-12 4h7"/></symbol>
+  <symbol id="fold" viewBox="0 0 32 32"><path d="M3 9h26v17H3Zm0 0 13 10L29 9M3 26l10-9m6 0 10 9M3 9l13-7 13 7"/></symbol>
+  <symbol id="knock" viewBox="0 0 32 32"><path d="m7 25 10-14 4 4L7 25Zm7-17 10 10m-3-8 5-5m-8 1V2m7 11h5M4 29h23"/></symbol>
+  <symbol id="ink" viewBox="0 0 32 32"><path d="M6 26 22 9M9 22Q9 6 29 3l-4 10-7 3 4 1Q16 23 9 22ZM3 29h21"/></symbol>
+  <symbol id="mirror" viewBox="0 0 32 32"><g transform="rotate(9 16 16)"><rect x="5" y="3" width="22" height="26" rx="3"/><rect x="8" y="6" width="16" height="20" rx="1"/><path d="m12 14 4-4m-4 10 8-8"/></g></symbol>
+  <symbol id="hold" viewBox="0 0 32 32"><path d="M11 29q-7-7-8-12-1-4 3-2l4 5V8c0-3 4-3 4 0v7-11c0-3 4-3 4 0v11-9c0-3 4-3 4 0v10-6c0-3 4-3 4 0v9q0 5-4 10Z"/></symbol>
+  <symbol id="give" viewBox="0 0 32 32"><path d="M2 19h7l4-3h9q3 0 2 3l-1 1h-8m8 0 5-3q3-1 2 2L19 27h-5l-6-2H2M13 4l9-2 2 9-9 2Z"/></symbol>
+  <symbol id="listen" viewBox="0 0 32 32"><path d="M6 13c0-13 18-13 18-1 0 7-7 9-8 14-1 5-10 3-9-3m4-10c0-7 9-7 9-1 0 5-6 4-6 9m13-16q5 7 0 14"/></symbol>
+  <symbol id="steps" viewBox="0 0 32 32"><path d="M4 11q.5-9 5-9 5 0 5 10l-1 4h-8Zm1.5 8H13v2a3.8 3.8 0 0 1-7.5 0ZM28 17q-.5-9-5-9-5 0-5 10l1 4h8Zm-1.5 8H19v2a3.8 3.8 0 0 0 7.5 0Z"/></symbol>
+</defs>
+</svg>
+<noscript>请在浏览器里启用 JavaScript，或打开 media 文件夹里的影片。</noscript>
+<main id="stage">
+  <section id="menu" data-view="home" aria-label="楼上那间房">
+    <div id="art" aria-hidden="true"></div>
+    <header>
+      <div id="brand"><svg aria-hidden="true"><use href="#sigil"/></svg>帷幕之外</div>
+      <button id="returnHome" class="subtle" hidden><svg aria-hidden="true"><use href="#back"/></svg>返回封面</button>
+      <div class="options">
+        <button class="icon sound" title="静音" aria-label="静音"><svg aria-hidden="true"><use href="#loud"/></svg></button>
+        <button class="icon fullscreen" title="全屏" aria-label="全屏"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+      </div>
+    </header>
+    <section id="home" class="view">
+      <div class="eyebrow">一九九六年六月<span></span>神秘事务司</div>
+      <h1>楼上那间房</h1>
+      <p class="prologue">小天狼星往旁边让了一步。<br>第二道咒语擦过他的肩头，帷幕轻轻动了一下。<br>那天，哈利和教父一起走出了魔法部。</p>
+      <div class="actions">
+        <button id="start" class="primary"><svg aria-hidden="true"><use href="#play"/></svg><span>进入故事</span></button>
+        <button id="openShelf" class="subtle"><svg aria-hidden="true"><use href="#book"/></svg>选择章节</button>
+        <button id="openArchiveHome" class="subtle"><svg aria-hidden="true"><use href="#play"/></svg>动作档案</button>
+      </div>
+      <p id="bookmark" class="bookmark" hidden></p>
+    </section>
+    <section id="shelf" class="view" hidden aria-label="选择章节">
+      <div class="contents">
+        <h2>选择章节</h2>
+        <nav id="chapters" aria-label="章节目录"></nav>
+      </div>
+      <section class="preview">
+        <div id="detail" aria-live="polite" aria-atomic="true">
+          <div class="eyebrow" id="chapterDate"></div>
+          <h2 id="chapterTitle"></h2>
+          <p id="chapterIntro"></p>
+        </div>
+        <div class="actions">
+          <button class="primary" id="read"><svg aria-hidden="true"><use href="#play"/></svg><span></span></button>
+          <button class="subtle" id="restart" hidden><svg aria-hidden="true"><use href="#again"/></svg>重看本章</button>
+          <button class="subtle" id="openArchiveShelf"><svg aria-hidden="true"><use href="#play"/></svg>动作档案</button>
+        </div>
+        <label class="auto"><input type="checkbox" id="auto" checked><span><svg aria-hidden="true"><use href="#tick"/></svg></span>自动进入下一章</label>
+      </section>
+    </section>
+    <section id="archive" class="view" hidden aria-label="动作档案">
+      <div id="archiveHead">
+        <div>
+          <div class="eyebrow">五章动作证据<span></span></div>
+          <h2>动作档案</h2>
+          <p id="archiveIntro">按章节回看施法、冲突、探险、魁地奇、飞行、救援、追赶和物件变化。标记为“动作档案回看”的镜头已经从自动时间线撤下，避免语境错位。档案播放器默认静音。</p>
+        </div>
+        <button id="closeArchive" class="subtle"><svg aria-hidden="true"><use href="#back"/></svg>返回章节</button>
+      </div>
+      <div id="archiveLayout">
+        <section aria-label="动作预览">
+          <video id="archivePlayer" playsinline muted controls preload="metadata"></video>
+          <p id="archiveMeta" aria-live="polite">选择右侧动作镜头开始预览</p>
+          <p id="archiveNote"></p>
+        </section>
+        <section aria-label="动作镜头列表">
+          <div id="actionFilters" role="group" aria-label="动作筛选"></div>
+          <div id="actionCards"></div>
+        </section>
+      </div>
+    </section>
+    <section id="end" class="view" aria-label="本章结束" hidden>
+      <div class="eyebrow" id="ending"></div>
+      <h2 id="after"></h2>
+      <p id="previewText"></p>
+      <div class="actions">
+        <button class="primary" id="nextChapter"><svg aria-hidden="true"><use href="#play"/></svg><span></span></button>
+        <button class="subtle" id="endingShelf"><svg aria-hidden="true"><use href="#book"/></svg>选择章节</button>
+      </div>
+    </section>
+    <footer>
+      <div class="modes" role="group" aria-label="播放模式">
+        <button id="interactive" aria-pressed="true">互动</button>
+        <button id="straight" aria-pressed="false">连看</button>
+        <span id="hint" aria-live="polite"></span>
+      </div>
+      <p class="facts"><span id="length"></span><span>英文对白 · 中文字幕</span></p>
+    </footer>
+  </section>
+  <section id="theater" hidden aria-label="影片">
+    <video id="film" playsinline webkit-playsinline disablepictureinpicture preload="metadata" tabindex="-1"></video>
+    <video id="cutaway" playsinline webkit-playsinline muted disablepictureinpicture preload="metadata" tabindex="-1"></video>
+    <div id="sceneTag" aria-live="polite"></div>
+    <div id="spellBeam" aria-hidden="true"><span class="ray"></span><span class="core"></span><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i></div>
+    <div id="frame">
+      <svg id="brass" style="display:none" aria-hidden="true" viewBox="-65 -49 130 98">
+        <defs>
+          <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#4f1e07"/><stop offset=".21" stop-color="#ffdf95"/>
+            <stop offset=".39" stop-color="#bb7233"/><stop offset=".67" stop-color="#4b1c05"/>
+            <stop offset=".86" stop-color="#eca04b"/><stop offset="1" stop-color="#6d3511"/>
+          </linearGradient>
+          <radialGradient id="glint" cx=".34" cy=".26" r=".7">
+            <stop stop-color="#fff7d5"/><stop offset=".26" stop-color="#ffd27c"/>
+            <stop offset=".66" stop-color="#a25824"/><stop offset="1" stop-color="#391309"/>
+          </radialGradient>
+        </defs>
+        <g transform="rotate(-9)">
+          <g fill="#1b0902" stroke="#e8a76580" stroke-width="1.2"><circle cx="-52" cy="-10" r="4"/><circle cx="-32" cy="-33" r="3.7"/></g>
+          <rect x="-21" y="-34" width="42" height="68" rx="19" fill="url(#bronze)" stroke="#492309"/>
+          <rect x="-17" y="-30" width="34" height="60" rx="16" fill="url(#bronze)" stroke="#672f11" stroke-width="2"/>
+          <g fill="url(#glint)" stroke="#321105"><circle cy="-20" r="4.5"/><circle cy="20" r="4.5"/><path d="M-2-20h4m-4 40h4"/></g>
+          <path d="M0 1C3 16 34 20 34-22" stroke="#2e1104" stroke-width="15"/>
+          <path d="M0 1C3 16 34 20 34-22" stroke="#995320" stroke-width="12"/>
+          <path d="M-3 0C0 12 31 18 31-23" stroke="#edba6d" stroke-width="6"/>
+          <path d="M-4 0C-1 11 30 17 30-23" stroke="#ffe6a6" stroke-width="2"/>
+          <circle cx="34" cy="-22" r="10.8" fill="url(#glint)" stroke="#421a09"/>
+        </g>
+      </svg>
+      <button id="target" hidden tabindex="-1" aria-label="触碰物件">
+        <svg aria-hidden="true" id="draw" viewBox="0 0 64 64">
+          <path d="M12 13Q21 7 30 13M22 12C22 22 17 49 34 49Q47 49 49 29" pathLength="1"/>
+          <path d="M47 28Q51 24 52 29T46 30Z" pathLength="1"/>
+        </svg>
+        <span id="newsprint" aria-hidden="true"><small>圣诞特刊</small><strong>预言家日报</strong><i></i></span>
+        <span id="inscription" aria-hidden="true"><svg><use href="#sigil"/></svg>想找我，<br>就对着镜子<br>叫我的名字。<small>—— 小天狼星</small></span>
+      </button>
+      <div id="gate" hidden>
+        <button id="perform" class="gesture" aria-live="polite">
+          <svg aria-hidden="true"><use href="#turn"/></svg>
+          <span id="verb"></span>
+        </button>
+      </div>
+    </div>
+    <div id="controls">
+      <div class="top">
+        <button id="backToShelf" class="subtle"><svg aria-hidden="true"><use href="#book"/></svg><span>选集</span></button>
+        <div id="playingTitle"></div>
+        <div class="options">
+          <button id="mode" title="切换播放模式">互动</button>
+          <button id="autoPlay" aria-pressed="true" title="自动进入下一章">自动下一章</button>
+          <button class="icon sound" aria-label="静音"><svg aria-hidden="true"><use href="#loud"/></svg></button>
+          <button class="icon fullscreen" aria-label="全屏"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+        </div>
+      </div>
+      <div class="bottom">
+        <button class="icon" id="toggle" title="暂停" aria-label="暂停"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+        <time id="elapsed">0:00</time>
+        <div class="track"><div id="markers"></div><input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="章节播放位置"></div>
+        <time id="duration"></time>
+      </div>
+    </div>
+    <div id="status" hidden role="status"></div>
+    <div id="failure" role="alert" hidden>
+      <h2>这段影片暂时打不开</h2>
+      <p id="reason"></p>
+      <div class="actions"><button class="primary" id="retry">重试</button><button class="subtle" id="exitError">选择章节</button></div>
+    </div>
+  </section>
+</main>
+<script type="application/json" id="index">[{"n":1,"title":"钉子","time":"一九九六年六月至七月","intro":"一道打偏的咒语。一张看不懂的房间平面图。","seconds":140.27,"gates":[{"time":18.205,"label":"回到那一秒","kind":"hold","target":[51,44,21,32],"effect":"","icon":"again"},{"time":47.625,"label":"拿起枕头下的双面镜","kind":"mirror","target":[70,33,28,49.78,"mirror"],"effect":""},{"time":78.708,"label":"在门背后画个小钩","kind":"ink","target":[80.7,34.45,21.4,38.3,"hook"]},{"time":92.58,"label":"摘下达力的旧拳套","kind":"give","target":[49,40,36,56]},{"time":100.71,"label":"开学前，把拳套挂回去","kind":"give","target":[50,11,13,21]},{"time":123.043,"label":"把镜子藏回枕头下","kind":"fold","effect":"hold","icon":"mirror"}],"hookEpilogue":false,"hookReturn":134.713},{"n":2,"title":"扔掉的东西","time":"一九九六年九月","intro":"家养小精灵拼了命要留下的，恰好是他最想毁掉的东西。","seconds":119.62,"gates":[{"time":17.913,"label":"提醒他别打开盖子","kind":"mirror","target":[50,48,44,29],"effect":""},{"time":33.038,"label":"把它丢进麻袋","kind":"give","target":[49,53,26,38],"effect":"chain"},{"time":50.372,"label":"试着打开挂坠盒","kind":"hold","target":[58.2,63.4,16,19],"effect":"chain"},{"time":54.913,"label":"再试一次","kind":"hold","target":[49,53,26,38],"effect":""},{"time":69.163,"label":"俯身听清那个名字","kind":"listen","effect":""},{"time":109.413,"label":"看看他把信写给了谁","kind":"turn"}]},{"n":3,"title":"照片","time":"一九九六年十二月","intro":"你在魔法部说了三个钟头。看看报纸登了什么。","seconds":653.24,"gates":[{"time":29.288,"label":"在签条上写下别人的名字","kind":"ink","target":[62,55,19,20]},{"time":95.122,"label":"把袖子挽上去，再练一次","kind":"fold","target":[28.5,57.5,22,16],"effect":"hold","icon":"hold"},{"time":138.83,"label":"指给她看「已故」","kind":"hold","target":[80.1,53.1,5.8,6.5,"line"],"effect":""},{"time":155.33,"label":"翻过卷宗封面","kind":"turn","target":[30.5,83,21,16]},{"time":212.58,"label":"补上「呈人形的」","kind":"ink","target":[61.8,39.7,5.8,6.5,"line"]},{"time":294.08,"label":"把第一句移到「听布莱克说」","kind":"ink","target":[65.5,45.1,32.5,6.6,"line"]},{"time":384.453,"label":"指给她看第二句","kind":"hold","target":[61.9,53.0,25.4,6.6,"line"],"effect":""},{"time":402.453,"label":"划掉「他声称自己是彼得」","kind":"ink","target":[20.8,53.0,25.4,6.6,"strike"]},{"time":444.37,"label":"写下两位证人的住处","kind":"ink"},{"time":494.245,"label":"在口供末尾签上你的名字","kind":"ink","target":[26,62,13,15]},{"time":500.495,"label":"把副本叠好，塞进礼袍里袋","kind":"fold","target":[89,64,11,14]},{"time":511.37,"label":"挽起过长的袖口，向他伸手","kind":"give"},{"time":538.618,"label":"翻开《预言家日报》","kind":"turn","target":[50,36,39,43,"press"],"showBefore":2.4},{"time":543.618,"label":"翻到内页，找找布莱克","kind":"turn","target":[27,48,38,36]},{"time":551.035,"label":"再读一遍照片下面的小字","kind":"turn","target":[89,65,9,12]},{"time":560.743,"label":"举起双面镜","kind":"mirror","target":[55.7,40.6,14,19]},{"time":635.743,"label":"把第一页抚平","kind":"fold","target":[72.5,77,43,20]}]},{"n":4,"title":"两封信","time":"一九九七年三月至五月","intro":"教父想救一个你恨的人。帮他找到线索的，却是你自己。","seconds":243.1,"gates":[{"time":17.163,"label":"把你知道的都告诉他","kind":"mirror","effect":""},{"time":27.83,"label":"想起博金店里那句话","kind":"listen","effect":""},{"time":49.747,"label":"看小天狼星留下的东西","kind":"turn","effect":""},{"time":68.413,"label":"用婚后的姓署名","kind":"ink","target":[87,74,14,19]},{"time":78.997,"label":"让克利切亲手交给她","kind":"give","target":[48,70,9.7,15],"effect":"fold","icon":"fold"},{"time":111.662,"label":"问他为什么要救马尔福","kind":"mirror","effect":""},{"time":150.203,"label":"把镜子扣在桌上","kind":"fold","effect":"mirror","icon":"mirror"},{"time":154.995,"label":"把镜子翻回来","kind":"turn","target":[50,35,30,53.33,"mirror"],"showBefore":4.25,"effect":"give","icon":"mirror"},{"time":175.537,"label":"把那句话也说出来","kind":"listen","effect":""},{"time":213.037,"label":"再走一趟马尔福庄园","kind":"give","target":[48,74,9.7,15],"effect":"fold","icon":"fold"},{"time":235.452,"label":"接过撕下来的窄纸条","kind":"give","target":[51,42,35,16,"slip"],"effect":"slip","icon":"turn"}]},{"n":5,"title":"借一下","time":"一九九七年六月","intro":"马尔福想借你的镜子。他有一句话，只能等你出去再说。","seconds":142.81,"gates":[{"time":16.497,"label":"从口袋里拿出双面镜","kind":"mirror"},{"time":29.83,"label":"先退到门边，让他看清你的手","kind":"give","effect":"step","icon":"steps"},{"time":43.955,"label":"让他把镜子递给纳西莎","kind":"give"},{"time":81.455,"label":"挪到走廊尽头去等","kind":"listen","target":[48,51,14,34],"effect":"step","icon":"steps"},{"time":100.538,"label":"先别往回抽，等他开口","kind":"hold","effect":""}],"hookEpilogue":true,"hookReturn":137.75}]</script>
+<script type="application/json" id="actionCatalog">{"schema":1,"build":"canonical-v12","title":"五章动作档案 · 整体重制 v12","purpose":"登记动作素材，并区分已完整插入主片的视频与仅供档案回看的候选镜头。v12 将对齐动作视频按完整时长插入主片，章节时长随剪辑结果更新。","playback":"档案播放器默认静音，主片对白和字幕不会混入档案播放器。","provider_policy":"后续付费补拍使用 HappyWan。四支 Seedance mini 素材在切换供应商前已下载并保留版本记录。","items":[{"id":"ch1_original_failure","label":"原本结局 · 咒语命中并坠入帷幕","chapters":[1],"category":"冲突","provider":"HappyWan · Alibaba DashScope 付费额度","asset":"media/actions/ch1_original_failure.mp4","note":"第一章开场对照镜头。付费额度 HappyWan 生成，展示原本被咒语击中、后退并穿过帷幕消失的结果，随后才进入本次闪避。 v12 已按完整时长插入主片。","delivery":"integrated_main_video","generation":{"model":"wan3.0-video","resolution":"480P","duration":5,"first_frame":true,"audio":false},"integratedChapter":1,"originalStart":8.8,"insertedDuration":5.0},{"id":"ch1_current_dodge","label":"本次结局 · 侧身闪避","chapters":[1],"category":"冲突","provider":"本地重剪（现有动作母片）","asset":"media/actions/ch1_current_dodge.mp4","note":"紧接原本结局之后，明确展示本次仍站在帷幕前。 v12 已按完整时长插入主片。","delivery":"integrated_main_video","integratedChapter":1,"originalStart":15.0,"insertedDuration":2.92},{"id":"broom_flight","label":"扫帚飞行与转场","chapters":[1,4,5],"category":"飞行","provider":"Seedance mini · 已下载","asset":"media/actions/broom_flight.mp4","note":"已对齐第四章“再走一趟马尔福庄园”的出行动作，作为飞行转场。 v12 已按完整时长插入主片。","delivery":"integrated_main_video","integratedChapter":4,"originalStart":208.4,"insertedDuration":5.04},{"id":"ch1_e1","label":"施法失控","chapters":[1],"category":"施法","provider":"local_motion","asset":"media/actions/ch1_e1.mp4","note":"已被 v9 开场对照镜头替代，保留在动作档案供回看。","delivery":"archive_only"},{"id":"ch1_e13","label":"拳套与门后的线索","chapters":[1],"category":"物件","provider":"local_motion","asset":"media/actions/ch1_e13.mp4","note":"寻找线索时的物件动作。 v12 已按完整时长插入主片。","delivery":"integrated_main_video","integratedChapter":1,"originalStart":78.2,"insertedDuration":4.71},{"id":"ch1_e3","label":"闪避第二道咒语","chapters":[1],"category":"冲突","provider":"local_motion","asset":"media/actions/ch1_e3.mp4","note":"已被 v9 开场对照镜头替代，保留在动作档案供回看。","delivery":"archive_only"},{"id":"ch2_e10_combat","label":"第四道咒语 · 刀叉腾空","chapters":[2],"category":"施法","provider":"HappyWan · Alibaba DashScope 付费额度","asset":"media/actions/ch2_e10_combat.mp4","note":"已替换为付费额度 HappyWan 生成的完整施法镜头。小天狼星向仍未打开的吊坠盒施法，刀叉整体升空并悬停。 v12 已按完整时长插入主片。","delivery":"integrated_main_video","generation":{"model":"wan3.0-video","resolution":"480P","duration":5,"first_frame":true,"audio":false},"integratedChapter":2,"originalStart":55.4,"insertedDuration":5.0},{"id":"ch2_e13","label":"克利切的反应","chapters":[2],"category":"表演","provider":"local_motion","asset":"media/actions/ch2_e13.mp4","note":"关键物件变化后的角色反应。 当前仅在动作档案回看，未自动叠加到主片。","delivery":"archive_only"},{"id":"ch2_e3","label":"厨房物件冲突","chapters":[2],"category":"冲突","provider":"local_motion","asset":"media/actions/ch2_e3.mp4","note":"厨房段落的动作补充。 当前仅在动作档案回看，未自动叠加到主片。","delivery":"archive_only"},{"id":"ch3_e24","label":"列车回忆与咒语之后","chapters":[3],"category":"回忆","provider":"local_motion","asset":"media/actions/ch3_e24.mp4","note":"回忆段落中的施法后果。 当前仅在动作档案回看，未自动叠加到主片。","delivery":"archive_only"},{"id":"ch3_e56","label":"档案桌上的追查动作","chapters":[3],"category":"探查","provider":"local_motion","asset":"media/actions/ch3_e56.mp4","note":"翻找和整理证据的动作。 当前仅在动作档案回看，未自动叠加到主片。","delivery":"archive_only"},{"id":"ch3_e83","label":"报纸揭示旧案","chapters":[3],"category":"线索","provider":"local_motion","asset":"media/actions/ch3_e83.mp4","note":"报纸线索揭示的视觉证据。 当前仅在动作档案回看，未自动叠加到主片。","delivery":"archive_only"},{"id":"ch4_e19","label":"信件与物件交接","chapters":[4],"category":"物件","provider":"local_motion","asset":"media/actions/ch4_e19.mp4","note":"信件段落的交接动作。 当前仅在动作档案回看，未自动叠加到主片。","delivery":"archive_only"},{"id":"ch4_e20_combat","label":"盥洗室冲突与施法反应","chapters":[4],"category":"冲突","provider":"local_motion","asset":"media/actions/ch4_e20_combat.mp4","note":"第四章冲突母片的动作补充。 当前仅在动作档案回看，未自动叠加到主片。","delivery":"archive_only"},{"id":"ch5_e11","label":"楼梯转角追赶","chapters":[5],"category":"追赶","provider":"local_motion","asset":"media/actions/ch5_e11.mp4","note":"走廊和楼梯之间的追赶动作。 当前仅在动作档案回看，未自动叠加到主片。","delivery":"archive_only"},{"id":"ch5_e16","label":"走廊交换与物件变化","chapters":[5],"category":"物件","provider":"local_motion","asset":"media/actions/ch5_e16.mp4","note":"走廊交接时的物件变化。 当前仅在动作档案回看，未自动叠加到主片。","delivery":"archive_only"},{"id":"forbidden_forest_adventure","label":"禁林探险与暗处移动","chapters":[3,4],"category":"探险","provider":"Seedance mini · 已下载","asset":"media/actions/forbidden_forest_adventure.mp4","note":"已对齐第三章 5:16 左右的墓地与断枝追查段，作为禁林探险插入。 v12 已按完整时长插入主片。","delivery":"integrated_main_video","integratedChapter":3,"originalStart":315.6,"insertedDuration":5.04},{"id":"happywan_ch2_kitchen","label":"厨房冲突","chapters":[2],"category":"冲突","provider":"HappyWan","asset":"media/actions/happywan_ch2_kitchen.mp4","note":"厨房里争夺物件的动态镜头。 当前仅在动作档案回看，未自动叠加到主片。","delivery":"archive_only"},{"id":"happywan_ch3_archive","label":"档案追查","chapters":[3],"category":"探查","provider":"HappyWan","asset":"media/actions/happywan_ch3_archive.mp4","note":"档案查找和翻阅的动态镜头。","delivery":"archive_only"},{"id":"happywan_ch4_sirius","label":"教父的反应","chapters":[4],"category":"表演","provider":"HappyWan","asset":"media/actions/happywan_ch4_sirius.mp4","note":"教父收到线索后的动态反应。 当前仅在动作档案回看，未自动叠加到主片。","delivery":"archive_only"},{"id":"quidditch_match","label":"魁地奇追逐","chapters":[3,5],"category":"魁地奇","provider":"Seedance mini · 已下载","asset":"media/actions/quidditch_match.mp4","note":"已对齐第三章报纸体育版面之后的魁地奇回忆插入，避免放在普通对话上。 v12 已按完整时长插入主片。","delivery":"integrated_main_video","integratedChapter":3,"originalStart":518.7,"insertedDuration":5.04},{"id":"ron_poisoning","label":"罗恩中毒后的医院救援线索","chapters":[2,4],"category":"救援","provider":"Seedance mini · 已下载","asset":"media/actions/ron_poisoning.mp4","note":"已对齐第四章字幕明确提到“罗恩还躺在校医院里”的 1:42 左右，作为医院救援回忆。 v12 已按完整时长插入主片。","delivery":"integrated_main_video","integratedChapter":4,"originalStart":101.5,"insertedDuration":5.04}],"integratedInsertions":{"1":[{"originalStart":8.8,"newStart":8.8,"duration":5.0,"asset":"media/actions/ch1_original_failure.mp4"},{"originalStart":15.0,"newStart":20.0,"duration":2.92,"asset":"media/actions/ch1_current_dodge.mp4"},{"originalStart":78.2,"newStart":86.12,"duration":4.71,"asset":"media/actions/ch1_e13.mp4"}],"2":[{"originalStart":55.4,"newStart":55.4,"duration":5.0,"asset":"media/actions/ch2_e10_combat.mp4"}],"3":[{"originalStart":315.6,"newStart":315.6,"duration":5.04,"asset":"media/actions/forbidden_forest_adventure.mp4"},{"originalStart":518.7,"newStart":523.74,"duration":5.04,"asset":"media/actions/quidditch_match.mp4"}],"4":[{"originalStart":101.5,"newStart":101.5,"duration":5.04,"asset":"media/actions/ron_poisoning.mp4"},{"originalStart":208.4,"newStart":213.44,"duration":5.04,"asset":"media/actions/broom_flight.mp4"}],"5":[]}}</script>
+<script>'use strict';
+(() => {
+  const $ = id => document.getElementById(id)
+  const all = selector => Array.from(document.querySelectorAll(selector))
+  const chapters = JSON.parse($('index').textContent)
+  const actionCatalog = JSON.parse($('actionCatalog').textContent).items
+  const film = $('film'), cutaway = $('cutaway'), sceneTag = $('sceneTag'), theater = $('theater'), menu = $('menu')
+  const actionScenes = {
+    1: [],
+    2: [],
+    3: [],
+    4: [],
+    5: []
+  }
+  const integratedActionInsertions = {"1":[{"originalStart":8.8,"newStart":8.8,"duration":5.0,"asset":"media/actions/ch1_original_failure.mp4"},{"originalStart":15.0,"newStart":20.0,"duration":2.92,"asset":"media/actions/ch1_current_dodge.mp4"},{"originalStart":78.2,"newStart":86.12,"duration":4.71,"asset":"media/actions/ch1_e13.mp4"}],"2":[{"originalStart":55.4,"newStart":55.4,"duration":5.0,"asset":"media/actions/ch2_e10_combat.mp4"}],"3":[{"originalStart":315.6,"newStart":315.6,"duration":5.04,"asset":"media/actions/forbidden_forest_adventure.mp4"},{"originalStart":518.7,"newStart":523.74,"duration":5.04,"asset":"media/actions/quidditch_match.mp4"}],"4":[{"originalStart":101.5,"newStart":101.5,"duration":5.04,"asset":"media/actions/ron_poisoning.mp4"},{"originalStart":208.4,"newStart":213.44,"duration":5.04,"asset":"media/actions/broom_flight.mp4"}],"5":[]}
+  let cutawaySrc = ''
+  const nearest = (x, hi) => Math.min(Math.max(0,x),hi)
+  const chapterNo = n => '第' + '一二三四五'[n-1] + '章'
+  const title = c => chapterNo(c.n) + '　' + c.title
+  const clock = seconds => Math.floor(seconds/60) + ':' + String(Math.floor(seconds%60)).padStart(2,'0')
+  const two = n => String(n).padStart(2, '0')
+  const icon = (b, id) => b.querySelector('use').setAttribute('href', '#' + id)
+  function name(b, text) {
+    b.title = text
+    b.setAttribute('aria-label',text)
+  }
+  function focus(b) {
+    if (!b || b.hidden) return
+    b.focus({preventScroll:true})
+    const box = b.getBoundingClientRect()
+    if (box.top < 0 || box.bottom > innerHeight) b.scrollIntoView({block:'nearest'})
+  }
+  const storageKey = 'veil.upstairs.five.canonical.v9'
+  const mediaVersion = 'canonical-v12|082e381caa51d15bffbf2a5e166685a3f3081fa36a531d57c7c71b85fb12aeb3|a20ed2017939f602bbf88d2d454ea4477dd19351ef06ad1d2a3e3825b30fe23a|156ddbd76a239e7dbfde199f577e7c7a6bb158f351ae9929d609ace5fda17525|09a912d68470315ba21574cc9d6b70976dc77b5e37c14e19ea76509f79146dfe|ed455291c9a098fed35fe6a0afdbed348b98132f55ef979b8ce1a17916af6838|16005f7e78e49712e92febbc523dd62d234e398091c0705ebb3f8d892056744b|6248f555ec9fe86356524c9c2ade18bc5de32462bb1764d5bfb98672129c6e05|f43bbf4c829e7c299670ff81ce3a8ae28887caa43e9cf42e90edadc4fbb9d62f|0a61571a4acfa7c5ad3ebb38f23d9f7caa17fd3528ea2559b3cdf7922db55dee|62b3fe9f5e7abacdaa970400f7cecbb95b00dfc840e96ec74b21550aab652b7f|c138da26471bcc7151861c33496ceaf2ba92e6f93373e2158af64fa5647731d6|d6df8a933f6076d6ab035afe5104b35fa5218a24bcdcf9ab85c9c24a114866a2|a71028b56b67a29da26c47f3218f461fa259f6bee755d469c971d7186f6e5b1b|664246feb0673d5362639de1d80c191fa1f916943b1c95954e7471608977df5d|daea9941995aa0475ddc98481c8e37980daf0a22a22aa6d7e3d726836c89cb60|37607a9f3399e6788f4e57de0e6bf6343589f51a24bc112b11ae6ff4dfa94195|d05fb14bd585b7de8132fdb6c1d89460dec58f6411116a4f20dca4b1690939d1|2695cd52170b9371fd222c7c5f5558e4bf6c5ef073d14849b265d327175af253|26a15b2410e7440193fb6649f3f4dc38d0bc5c9306576fbff4bb005620cea547|7c6c3c39b0be1f0c69f5816ca8217ee60cbf47364e8874e820735e92447120d0|9c6e2b1c0814180d25723b46f77fb65dacdef7f9e66afe27d6082b98afedfeb5|e405aca9f54549eef94c37398e307a1884e2b969ff20c399675f2bdcd0ba2d91|a6d2af1199ab7aa69201e8097f8226b36da13366183f6fd2e5b1ff1f78c7107d|45b0aa5adc1899d76b62b3497be80904167cd80918b6d0101cf393f3044a2c5d|82db4d9809f0b49f09431cccf390b33faa2aafaf107ed1a7b33608a6708aba9a|eb54f100a6464dc1aba560e9a001a364a743a01b679f7207a92e91daa10a8090|cd77963d22fb6216f8c8f534845e2104afdca4d2d8f2d828614d2f70c3ff182d'
+  function compatibleSave(raw) {
+    if (!raw || typeof raw !== 'object') return {}
+    if (raw.mediaVersion === mediaVersion) return raw
+    return {interactive:raw.interactive,auto:raw.auto,muted:raw.muted}
+  }
+  function readSave() {
+    try { return compatibleSave(JSON.parse(localStorage.getItem(storageKey)) || globalThis.history?.state?.[storageKey] || {}) }
+    catch { return compatibleSave(globalThis.history?.state?.[storageKey] || {}) }
+  }
+  function restoredMark(c, m) {
+    if (!m || (m.title && m.title !== c.title) || !Number.isFinite(m.pos)) return {}
+    if (m.done) return {title:c.title,pos:c.seconds,done:true,duration:c.seconds}
+    // An edit can shift timecodes. Use the action label for pending choices, or
+    // the closest cue for older saves that only have a timestamp.
+    const pos = nearest(m.pos, Math.max(0,c.seconds-.05))
+    const pendingGate = m.wait && (m.waitLabel
+      ? c.gates.find(g => g.label === m.waitLabel)
+      : c.gates.reduce((best,g) => !best || Math.abs(g.time-pos)<Math.abs(best.time-pos) ? g : best, null))
+    const cursor = pendingGate ? c.gates.indexOf(pendingGate)
+      : m.duration === c.seconds && Number.isInteger(m.cursor) ? nearest(m.cursor,c.gates.length)
+      : c.gates.filter(g => g.time <= pos).length
+    return {title:c.title, pos:pendingGate ? pendingGate.time : pos, cursor, wait:!!pendingGate,
+            waitLabel:pendingGate?.label, duration:c.seconds, pin:m.pin}
+  }
+  const save = readSave()
+  save.marks = Object.fromEntries(chapters.map(c => [c.n, restoredMark(c,save.marks?.[c.n])]))
+  let interactive = save.interactive !== false
+  let auto = save.auto !== false
+  let muted = save.muted === true
+  let page = 'home', current, selected = 1
+  let archiveFilter = 'all'
+  let pending = null, cursor = 0, farther = null
+  let pin = null, holdId
+  let loadNo = 0, frameNo = 0, savedAt = -1
+  let flashId, idleId, slowId, confirming = false, dragging = false
+  const playing = () => page === 'theater' && $('failure').hidden
+  const gateOpen = () => !$('gate').hidden && !confirming
+  const length = () => Number.isFinite(film.duration) && film.duration > 0 ? film.duration : current.seconds
+  const at = n => save.marks[n] || {}
+  const resumeHere = n => !at(n).done && (at(n).pos > .01 || at(n).wait)
+  const onCover = () => chapters[save.last - 1] || chapters[0]
+  function write() {
+    save.mediaVersion = mediaVersion
+    save.interactive = interactive
+    save.auto = auto
+    save.muted = muted
+    try { localStorage.setItem(storageKey,JSON.stringify(save)) }
+    catch { try { history.replaceState({[storageKey]:save},'') } catch {} }
+  }
+  function remember(force = false) {
+    if (!playing() || pending !== null || !current || film.ended) return
+    const pos = gateOpen() ? current.gates[cursor].time : film.currentTime
+    if (!force && Math.floor(pos) === savedAt) return
+    savedAt = Math.floor(pos)
+    // Crossing a chapter boundary always starts its film at zero. Keep a
+    // previously saved later position until the uninterrupted replay catches up.
+    if (farther && (pos < farther.pos || (pos === farther.pos && cursor < farther.cursor))) {
+      if (save.last !== current.n) { save.last = current.n; write() }
+      return
+    }
+    farther = null
+    save.last = current.n
+    save.marks[current.n] = {title:current.title,pos,cursor,wait:gateOpen(),duration:current.seconds,
+                             waitLabel:gateOpen() ? current.gates[cursor].label : undefined,pin}
+    write()
+  }
+  const sfx = new Audio()
+  function effect(key) {
+    if (muted || !key) return
+    sfx.src = 'assets/' + key + '.mp3'
+    sfx.volume = key === 'listen' || key === 'knock' ? .1 : .2
+    sfx.play().catch(() => {})
+  }
+  function audioState() {
+    film.muted = sfx.muted = muted
+    for (const b of all('.sound')) {
+      icon(b, muted ? 'quiet' : 'loud')
+      name(b, (muted ? '开启声音' : '静音') + '  M')
+    }
+  }
+  function mute() {
+    muted = !muted
+    audioState()
+    write()
+    if (playing()) reveal()
+  }
+  const fullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement)
+  function screenState() {
+    for (const b of all('.fullscreen')) {
+      b.hidden = !(document.fullscreenEnabled || document.webkitFullscreenEnabled)
+      icon(b, fullscreen() ? 'shrink' : 'expand')
+      name(b, (fullscreen() ? '退出全屏' : '全屏播放') + '  F')
+    }
+  }
+  async function switchScreen() {
+    const root = document.documentElement
+    try {
+      if (fullscreen()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document)
+      else await (root.requestFullscreen || root.webkitRequestFullscreen).call(root)
+    } catch {
+      if (playing()) notify('当前窗口不支持全屏')
+    }
+    screenState()
+  }
+  function modeState() {
+    $('interactive').setAttribute('aria-pressed',interactive)
+    $('straight').setAttribute('aria-pressed',!interactive)
+    $('hint').textContent = interactive ? '在故事里亲手做几件小事' : '从头到尾，安静地看'
+    $('mode').textContent = interactive ? '互动' : '连看'
+    name($('mode'),interactive ? '切换至连看，跳过互动' : '切换至互动')
+    $('markers').hidden = !interactive
+    $('auto').checked = auto
+    $('autoPlay').textContent = auto ? '自动下一章' : '只看本章'
+    $('autoPlay').setAttribute('aria-pressed',auto)
+    name($('autoPlay'),auto ? '切换为只看本章' : '自动进入下一章')
+    const c = onCover()
+    const continuing = resumeHere(c.n)
+    $('start').querySelector('span').textContent = continuing ? '继续故事' : save.completed ? '重新开始' : interactive ? '进入故事' : '五章连看'
+    $('bookmark').hidden = !continuing
+    $('bookmark').textContent = continuing ? title(c) + '　·　' + clock(at(c.n).pos) : ''
+    if (page === 'shelf') readLabel()
+  }
+  function changeMode(on) {
+    if (interactive === on) return
+    interactive = on
+    if (playing()) {
+      if (!on && gateOpen()) perform(false)
+      else { resetGate(); cursor = nextIndex(film.currentTime); reveal() }
+      remember(true)
+    }
+    modeState()
+    write()
+  }
+  function changeAuto(on) {
+    auto = on
+    modeState()
+    write()
+  }
+  function art(src, x = '50%') {
+    $('art').style.setProperty('--image','url("assets/' + src + '.jpg")')
+    $('art').style.setProperty('--x',x)
+  }
+  function menuPage(view) {
+    if (page === 'theater') {
+      remember(true)
+      ++loadNo
+      cancelAnimationFrame(frameNo)
+      clearTimeout(idleId)
+      clearTimeout(slowId)
+      clearTimeout(flashId)
+      film.pause()
+      resetGate()
+    }
+    if (view !== 'archive') $('archivePlayer').pause()
+    page = menu.dataset.view = view
+    theater.hidden = true
+    menu.hidden = false
+    $('brand').hidden = view !== 'home'
+    $('returnHome').hidden = view === 'home'
+    for (const el of all('.view')) el.hidden = el.id !== view
+    window.scrollTo(0,0)
+    modeState()
+  }
+  let archiveReturn = 'home'
+  function renderArchive(filter = archiveFilter) {
+    archiveFilter = filter
+    const categories = [...new Set(actionCatalog.map(item => item.category))]
+    const filters = [{key:'all',label:'全部'}, ...chapters.map(c => ({key:'ch:' + c.n,label:chapterNo(c.n)})), ...categories.map(category => ({key:'cat:' + category,label:category}))]
+    const filterBox = $('actionFilters')
+    filterBox.replaceChildren()
+    for (const option of filters) {
+      const button = document.createElement('button')
+      button.className = 'archiveFilter'
+      button.type = 'button'
+      button.textContent = option.label
+      button.setAttribute('aria-pressed', option.key === filter)
+      button.onclick = () => renderArchive(option.key)
+      filterBox.appendChild(button)
+    }
+    const items = actionCatalog.filter(item => filter === 'all'
+      || (filter.startsWith('ch:') && item.chapters.includes(Number(filter.slice(3))))
+      || (filter.startsWith('cat:') && item.category === filter.slice(4)))
+    const cards = $('actionCards')
+    cards.replaceChildren()
+    for (const item of items) {
+      const button = document.createElement('button')
+      button.className = 'actionCard'
+      button.type = 'button'
+      button.dataset.id = item.id
+      button.innerHTML = '<strong></strong><small></small>'
+      button.querySelector('strong').textContent = item.label
+      button.querySelector('small').textContent = (item.delivery === 'automatic_cutaway' ? '已对齐自动切镜' : '动作档案回看') + '　·　' + item.provider + '　·　第' + item.chapters.join('、') + '章'
+      button.onclick = () => playArchive(item, button)
+      cards.appendChild(button)
+    }
+    if (!$('archivePlayer').src && items[0]) playArchive(items[0], cards.querySelector('button'))
+  }
+  function playArchive(item, button) {
+    const player = $('archivePlayer')
+    player.pause()
+    player.src = item.asset
+    player.load()
+    player.play().catch(() => {})
+    $('archiveMeta').textContent = item.label + '　·　第' + item.chapters.join('、') + '章　·　' + item.provider
+    $('archiveNote').textContent = item.note
+    all('.actionCard').forEach(card => card.setAttribute('aria-current', card === button))
+  }
+  function openArchive(from = 'home') {
+    archiveReturn = from
+    menuPage('archive')
+    art('cover','43%')
+    renderArchive(archiveFilter)
+    focus($('actionCards').querySelector('button'))
+  }
+  function closeArchive() {
+    if (archiveReturn === 'shelf') shelf(selected)
+    else home()
+  }
+  function home(move = true) {
+    menuPage('home')
+    art('cover','43%')
+    if (move) focus($('start'))
+  }
+  function shelf(n) {
+    menuPage('shelf')
+    for (const [i,b] of all('.row').entries()) {
+      const mark = at(i+1)
+      b.querySelector('.clock').textContent = mark.done ? '已看完' : clock(chapters[i].seconds)
+      b.querySelector('.line').style.width = mark.done ? '100%' : nearest((mark.pos||0)/chapters[i].seconds * 100, 100) + '%'
+      b.title = resumeHere(i+1) ? '上次看到 ' + clock(mark.pos) : title(chapters[i])
+    }
+    select(n)
+    focus($('row' + n))
+  }
+  function readLabel() {
+    const resume = resumeHere(selected)
+    $('read').querySelector('span').textContent = resume ? '继续 ' + clock(at(selected).pos) : at(selected).done ? '重看本章' : '播放本章'
+    $('restart').hidden = !resume
+    $('auto').parentElement.hidden = selected === chapters.length
+  }
+  function select(n) {
+    const chapter = chapters[n-1]
+    selected = n
+    art(two(n),['52%','55%','72%','44%','60%'][n-1])
+    $('chapterDate').textContent = chapterNo(n) + '　·　' + chapter.time
+    $('chapterTitle').textContent = chapter.title
+    $('chapterIntro').textContent = chapter.intro
+    all('.row').forEach((b,i) => b.setAttribute('aria-pressed',n === i+1))
+    readLabel()
+    $('detail').getAnimations?.().forEach(a => {a.cancel(); a.play()})
+  }
+  function buildShelf() {
+    $('length').textContent = '全五章 · ' + Math.round(chapters.reduce((sum,c) => sum+c.seconds,0)/60) + ' 分钟'
+    for (const c of chapters) {
+      const b = document.createElement('button')
+      b.className = 'row'
+      b.id = 'row' + c.n
+      b.innerHTML = '<i class="mark" aria-hidden="true"></i><span class="num"></span><b></b><span class="clock"></span><i class="line" aria-hidden="true"></i>'
+      b.querySelector('.num').textContent = chapterNo(c.n)
+      b.querySelector('b').textContent = c.title
+      b.onclick = () => {
+        if (selected === c.n) begin(c.n,true)
+        else select(c.n)
+      }
+      $('chapters').appendChild(b)
+    }
+  }
+  function finish() {
+    if (!playing() || pending !== null || gateOpen()) return
+    const n = current.n, last = n === chapters.length
+    save.marks[n] = {title:current.title,pos:current.seconds,done:true,duration:current.seconds}
+    save.last = n
+    save.completed = last
+    write()
+    if (auto && !last) { begin(n+1,false,true); return }
+    menuPage('end')
+    art(last ? 'end' : two(n+1))
+    $('ending').textContent = last ? '第五章完　·　借一下' : title(current) + '　完'
+    $('after').textContent = last ? '楼上那间房' : chapters[n].title
+    $('previewText').textContent = last ? '镜框在哈利掌心压出了一条深深的红印。' : chapters[n].intro
+    $('nextChapter').querySelector('span').textContent = last ? '回到第一章' : '进入下一章'
+    focus($('nextChapter'))
+  }
+
+  // Only deliberate seeks skip intervening actions. A late video frame still pauses at the correct prompt.
+  function nextIndex(time) {
+    const i = current.gates.findIndex(g => g.time > time + .015)
+    return i < 0 ? current.gates.length : i
+  }
+  function resetGate() {
+    clearTimeout(flashId)
+    clearTimeout(holdId)
+    confirming = false
+    $('perform').classList.remove('done')
+    $('target').classList.remove('chosen')
+    $('gate').hidden = true
+    $('target').hidden = true
+    theater.classList.remove('waiting')
+  }
+  const marking = () => gateOpen() && $('target').dataset.shape === 'hook' && !$('target').hidden
+  function movePen(x,y) {
+    pin = [nearest(x,1),nearest(y,1)]
+    $('draw').style.left = (11+78*pin[0])+'%'
+    $('draw').style.top = (11+78*pin[1])+'%'
+  }
+  function pointPen(e) {
+    const rect = $('target').getBoundingClientRect()
+    movePen(((e.clientX-rect.left)/rect.width-.11)/.78,((e.clientY-rect.top)/rect.height-.11)/.78)
+  }
+  function shiftPen(direction) {
+    const delta = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[direction]
+    movePen(pin[0]+delta[0]*.075,pin[1]+delta[1]*.075)
+  }
+  // The final title uses the same door, reframed to the left of the lettering.
+  function bedroomDoor() {
+    const placement = current.hookEpilogue ? save.doorPin : pin
+    const visible = interactive && current.hookReturn && film.currentTime >= current.hookReturn &&
+        Array.isArray(placement) && placement.length === 2 && placement.every(x => Number.isFinite(x) && x >= 0 && x <= 1)
+    const brass = $('brass')
+    if (!visible) {
+      if (brass.style.display !== 'none') brass.style.display = 'none'
+      return
+    }
+    if (brass.style.display === 'block') return
+    Object.assign(brass.style,{display:'block',left:((current.hookEpilogue ? 11.5 : 37)+placement[0]*27)+'%',top:(18+placement[1]*43)+'%'})
+  }
+  function spellState() {
+    const on = current?.n === 1 && film.currentTime >= 14.35 && film.currentTime < 17.35
+    $('spellBeam').classList.toggle('on',!!on)
+  }
+  function cutawayState() {
+    const list = actionScenes[current?.n] || []
+    const shot = list.find(x => film.currentTime >= x.start && film.currentTime < x.end)
+    const active = !!shot && playing() && !film.paused && pending === null && !gateOpen()
+    if (!active) {
+      cutaway.classList.remove('on')
+      sceneTag.classList.remove('on')
+      if (!cutaway.paused) cutaway.pause()
+      return
+    }
+    if (cutawaySrc !== shot.src) {
+      cutawaySrc = shot.src
+      cutaway.src = shot.src
+      cutaway.load()
+    }
+    cutaway.classList.add('on')
+    sceneTag.textContent = shot.label
+    sceneTag.classList.add('on')
+    if (cutaway.paused) cutaway.play().catch(() => {})
+  }
+  function placeTarget(g, preview = false) {
+    const [x,y,w,h,shape] = g.target
+    const b = $('target')
+    b.dataset.shape = shape === 'strike' ? 'line' : shape || 'point'
+    b.classList.toggle('strike',shape === 'strike')
+    b.classList.toggle('resting',preview)
+    if (shape === 'hook') movePen(...(pin || [.48,.36]))
+    b.disabled = preview
+    Object.assign(b.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'})
+    name(b,g.label)
+    b.hidden = false
+  }
+  function showGate(g) {
+    if (!playing() || gateOpen()) return
+    resetGate()
+    if (Math.abs(film.currentTime - g.time) > .045) film.currentTime = g.time
+    $('gate').hidden = false
+    theater.classList.remove('reading')
+    film.pause()
+    clearTimeout(slowId)
+    $('status').hidden = true
+    theater.classList.add('waiting')
+    $('verb').textContent = g.label
+    $('perform').dataset.kind = g.kind
+    icon($('perform'),g.icon || g.kind)
+    if (g.target) placeTarget(g)
+    reveal()
+    focus($('perform'))
+    remember(true)
+  }
+  function watchGate() {
+    if (pending !== null || !playing()) return
+    spellState()
+    cutawayState()
+    bedroomDoor()
+    if (!interactive || dragging || film.seeking || gateOpen()) return
+    const g = current.gates[cursor]
+    if (g && film.currentTime >= g.time-.004) showGate(g)
+    else if (!confirming) {
+      if (g?.showBefore && g.target && film.currentTime >= g.time-g.showBefore) {
+        if ($('target').hidden) placeTarget(g,true)
+      } else if (!$('target').hidden) $('target').hidden = true
+    }
+  }
+  function perform(audible = true) {
+    if (!playing() || !gateOpen()) return
+    const g = current.gates[cursor++]
+    if (g.target?.[4] === 'hook' && pin) save.doorPin = pin.slice()
+    confirming = true
+    $('perform').classList.add('done')
+    $('target').classList.add('chosen')
+    if (audible) effect(g.effect === undefined ? g.kind : g.effect)
+    remember(true)
+    if (film.ended) { finish(); return }
+    const drawing = g.target?.[4]
+    const delay = audible ? ({hook:630,strike:390}[drawing] || 0) : 0
+    flashId = setTimeout(resetGate,delay + 285)
+    if (delay) {
+      holdId = setTimeout(() => {
+        if (!document.hidden) playVideo()
+        else reflect()
+      },delay)
+    } else playVideo()
+  }
+  function notify(text) {
+    clearTimeout(slowId)
+    $('status').textContent = text
+    $('status').hidden = false
+    slowId = setTimeout(() => { $('status').hidden = true },1600)
+  }
+  function busy() {
+    clearTimeout(slowId)
+    slowId = setTimeout(() => {
+      if (playing() && !gateOpen() && !film.paused && film.readyState < 3) {
+        $('status').textContent = '正在载入影片…'
+        $('status').hidden = false
+      }
+    },900)
+  }
+  function progress() {
+    if (!playing() || pending !== null) return
+    const total = length()
+    const pos = nearest(film.currentTime || 0,total)
+    $('elapsed').textContent = clock(pos)
+    $('duration').textContent = clock(total)
+    if (!dragging) {
+      $('seek').value = pos
+      $('seek').setAttribute('aria-valuetext',clock(pos) + '，共 ' + clock(total))
+    }
+    $('seek').style.setProperty('--played',pos*100/total + '%')
+    remember()
+  }
+  function frame() {
+    if (!playing() || film.paused) return
+    watchGate()
+    cutawayState()
+    if (!film.paused) frameNo = requestAnimationFrame(frame)
+  }
+  function reveal() {
+    clearTimeout(idleId)
+    theater.classList.remove('idle')
+    if (!film.paused || gateOpen()) {
+      idleId = setTimeout(() => {
+        if (!playing() || (film.paused && !gateOpen()) || dragging) return
+        if ($('controls').contains(document.activeElement) && document.activeElement.matches(':focus-visible')) return
+        theater.classList.add('idle')
+      },gateOpen() ? 1300 : 1800)
+    }
+  }
+  function reflect() {
+    if (!playing()) return
+    icon($('toggle'),film.paused ? 'play' : 'pause')
+    name($('toggle'),film.paused ? '继续播放' : '暂停播放')
+    theater.classList.toggle('reading',film.paused && !film.ended && !gateOpen() && pending === null)
+    if (film.paused) {
+      clearTimeout(slowId)
+      $('status').hidden = true
+      cancelAnimationFrame(frameNo)
+      remember(true)
+    }
+    reveal()
+  }
+  function fail() {
+    if (!playing()) return
+    clearTimeout(slowId)
+    $('status').hidden = true
+    resetGate()
+    $('failure').hidden = false
+    $('controls').hidden = true
+    theater.classList.remove('reading')
+    const src = 'media/' + two(current.n) + '.mp4'
+    $('reason').textContent = '请先解压整个文件夹，确认 ' + src + ' 仍在原处，再用 Chrome 或 Edge 打开。'
+    focus($('retry'))
+  }
+  function playVideo() {
+    if (!playing() || gateOpen()) return
+    const id = loadNo
+    film.play().catch(error => {
+      if (loadNo !== id || !playing() || gateOpen() || error.name === 'AbortError') return
+      if (film.error || error.name === 'NotSupportedError') { fail(); return }
+      reflect()
+    })
+  }
+  function toggle() {
+    if (!playing() || confirming) return
+    if (gateOpen()) { perform(); return }
+    if (film.paused) playVideo()
+    else film.pause()
+  }
+  function begin(n, resume, crossing = false) {
+    if (page === 'theater') {
+      cancelAnimationFrame(frameNo)
+      film.pause()
+    }
+    ++loadNo
+    current = chapters[n-1]
+    $('brass').style.display = 'none'
+    $('spellBeam').classList.remove('on')
+    cutaway.classList.remove('on')
+    sceneTag.classList.remove('on')
+    cutaway.pause()
+    cutaway.removeAttribute('src')
+    cutawaySrc = ''
+    page = 'theater'
+    savedAt = -1
+    resetGate()
+    menu.hidden = true
+    theater.hidden = false
+    theater.classList.remove('reading')
+    $('controls').hidden = false
+    $('autoPlay').hidden = n === chapters.length
+    for (const el of ['status','failure']) $(el).hidden = true
+    $('playingTitle').textContent = title(current)
+    film.setAttribute('aria-label',title(current) + '，英文对白，中文字幕')
+    $('elapsed').textContent = '0:00'
+    $('duration').textContent = clock(current.seconds)
+    $('seek').value = 0
+    $('seek').max = current.seconds
+    $('seek').style.setProperty('--played','0%')
+    $('markers').replaceChildren()
+    for (const g of current.gates) {
+      const mark = document.createElement('i')
+      mark.style.left = g.time * 100 / current.seconds + '%'
+      $('markers').appendChild(mark)
+    }
+    const mark = at(n)
+    pending = resume && resumeHere(n) ? mark : {pos:0}
+    farther = crossing && resumeHere(n) ? mark : null
+    pin = pending.pin || null
+    cursor = 0
+    dragging = false
+    film.src = 'media/' + two(n) + '.mp4?v=canonical-v12'
+    film.load()
+    reveal()
+    busy()
+    playVideo()
+  }
+  function loaded() {
+    if (!playing() || pending === null) return
+    const mark = pending
+    pending = null
+    $('seek').max = length()
+    const time = nearest(mark.pos || 0,Math.max(0,length()-.05))
+    cursor = mark.cursor ?? 0
+    if (!interactive || (time > 0 && !mark.wait && (current.gates[cursor]?.time || Infinity) < time-.12)) cursor = nextIndex(time)
+    if (time > 0) film.currentTime = time
+    if (interactive && mark.wait && current.gates[cursor]) showGate(current.gates[cursor])
+    progress()
+    reflect()
+  }
+  function seekTo(t) {
+    if (!playing() || pending !== null || gateOpen()) return
+    const time = nearest(t,length())
+    cursor = nextIndex(time-.08)
+    film.currentTime = time
+    reveal()
+    progress()
+    remember(true)
+  }
+  film.addEventListener('loadedmetadata',loaded)
+  film.addEventListener('playing',() => {
+    clearTimeout(slowId)
+    $('status').hidden = true
+    cancelAnimationFrame(frameNo)
+    frame()
+  })
+  film.addEventListener('waiting',busy)
+  film.addEventListener('play',() => {
+    if (!playing() || gateOpen()) film.pause()
+    else reflect()
+  })
+  film.addEventListener('pause',reflect)
+  film.addEventListener('timeupdate',() => { watchGate(); cutawayState(); progress() })
+  film.addEventListener('seeked',() => { watchGate(); cutawayState(); progress() })
+  film.addEventListener('ended',() => { cutaway.pause(); cutaway.classList.remove('on'); sceneTag.classList.remove('on'); watchGate(); if (film.ended) finish() })
+  film.addEventListener('error',fail)
+  film.addEventListener('click',e => {
+    if (gateOpen() || confirming) { reveal(); return }
+    if (e.pointerType === 'touch' && theater.classList.contains('idle')) reveal()
+    else toggle()
+  })
+  $('seek').addEventListener('input',e => seekTo(Number(e.target.value)))
+  $('seek').addEventListener('pointerdown',() => { dragging = true })
+  function finishSeek() {
+    if (!dragging) return
+    dragging = false
+    watchGate()
+    progress()
+    reveal()
+  }
+  window.addEventListener('pointerup',finishSeek)
+  window.addEventListener('pointercancel',finishSeek)
+  theater.addEventListener('pointermove',e => { if (e.pointerType === 'mouse') reveal() })
+  theater.addEventListener('focusin',reveal)
+  document.addEventListener('visibilitychange',() => {
+    if (document.hidden && playing()) {
+      remember(true)
+      film.pause()
+    }
+  })
+  window.addEventListener('pagehide',() => { remember(true); film.pause() })
+
+  $('start').onclick = () => {
+    const n = onCover().n
+    if (resumeHere(n)) begin(n,true)
+    else { changeAuto(true); begin(1,false) }
+  }
+  $('openShelf').onclick = () => shelf(onCover().n)
+  $('openArchiveHome').onclick = () => openArchive('home')
+  $('openArchiveShelf').onclick = () => openArchive('shelf')
+  $('closeArchive').onclick = closeArchive
+  $('backToShelf').onclick = $('exitError').onclick = $('endingShelf').onclick = () => shelf(current.n)
+  $('returnHome').onclick = () => home()
+  $('read').onclick = () => begin(selected,true)
+  $('restart').onclick = () => begin(selected,false)
+  $('nextChapter').onclick = () => begin(current.n % chapters.length + 1,false,true)
+  $('auto').onchange = () => changeAuto($('auto').checked)
+  $('autoPlay').onclick = () => changeAuto(!auto)
+  $('interactive').onclick = () => changeMode(true)
+  $('straight').onclick = () => changeMode(false)
+  $('mode').onclick = () => changeMode(!interactive)
+  $('perform').onclick = () => perform()
+  $('target').onpointermove = e => { if (marking() && e.pointerType === 'mouse') pointPen(e) }
+  $('target').onclick = e => {
+    if (marking() && e?.detail) pointPen(e)
+    perform()
+  }
+  $('toggle').onclick = toggle
+  $('retry').onclick = () => begin(current.n,true)
+  for (const b of all('.sound')) b.onclick = mute
+  for (const b of all('.fullscreen')) b.onclick = switchScreen
+  document.addEventListener('fullscreenchange',screenState)
+  document.addEventListener('webkitfullscreenchange',screenState)
+
+  function navigate(d) {
+    const active = document.activeElement
+    if (page === 'shelf' && active.classList.contains('row')) {
+      const next = (selected + d + chapters.length - 1) % chapters.length + 1
+      select(next)
+      focus($('row' + next))
+      return
+    }
+    const controls = all('button,input').filter(el => el.tabIndex >= 0 && el.getClientRects().length)
+    if (!controls.length) return
+    const i = controls.indexOf(active)
+    const next = i === -1 ? 0 : (i+d+controls.length) % controls.length
+    focus(controls[next])
+  }
+  function back() {
+    if (page === 'theater') shelf(current.n)
+    else if (page === 'archive') closeArchive()
+    else if (page !== 'home') home()
+  }
+  function primary() {
+    if (page === 'home') $('start').click()
+    else if (page === 'shelf') $('read').click()
+    else if (page === 'end') $('nextChapter').click()
+    else if (page === 'theater') playing() ? toggle() : $('retry').click()
+  }
+  function keypress(e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return
+    const key = e.key
+    document.body.classList.remove('pad')
+    if (key === 'Tab') { if (playing()) reveal(); return }
+    if (e.repeat && !key.startsWith('Arrow')) { if (key === ' ' || key === 'Enter') e.preventDefault(); return }
+    const active = e.target
+    if (key === 'Escape') { if (!fullscreen()) back(); return }
+    if (key === 'm' || key === 'M') { mute(); return }
+    if (key === 'f' || key === 'F') { if (!$('menu').querySelector('.fullscreen').hidden) switchScreen(); return }
+    if (key === ' ' || key === 'Enter') {
+      if (active.tagName === 'BUTTON' && (key === 'Enter' || page !== 'theater')) return
+      if (active.type === 'checkbox') return
+      e.preventDefault()
+      primary()
+      return
+    }
+    if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(key)) return
+    const d = ['ArrowLeft','ArrowUp'].includes(key) ? -1 : 1
+    e.preventDefault()
+    if (marking()) shiftPen(key)
+    else if (playing() && !gateOpen() && ['ArrowLeft','ArrowRight'].includes(key)) seekTo(film.currentTime + d*5)
+    else navigate(d)
+  }
+  document.addEventListener('keydown',keypress)
+  document.addEventListener('pointerdown',() => document.body.classList.remove('pad'))
+  let previous = [], scanning = false
+  function gamepad() {
+    const input = Array.from(navigator.getGamepads?.() || []).find(Boolean)
+    scanning = !!input
+    if (!input) { previous = []; return }
+    const down = input.buttons.map(b => b.pressed)
+    const hit = i => down[i] && !previous[i]
+    if (down.some((on,i) => on && !previous[i])) document.body.classList.add('pad')
+    if (hit(1)) back()
+    else if (hit(9) && playing()) toggle()
+    else if (hit(0)) {
+      const el = document.activeElement
+      if (el.matches('button,input') && el.getClientRects().length) el.click()
+      else primary()
+    } else if (marking() && [12,13,14,15].some(hit)) {
+      shiftPen(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'][[12,13,14,15].findIndex(hit)])
+    } else if (hit(12) || hit(14)) navigate(-1)
+    else if (hit(13) || hit(15)) navigate(1)
+    else if (hit(4) || hit(5)) {
+      if (playing()) seekTo(film.currentTime + (hit(4) ? -5 : 5))
+      else if (page === 'shelf') focus($('read'))
+    }
+    previous = down
+    requestAnimationFrame(gamepad)
+  }
+  window.addEventListener('gamepadconnected',() => { if (!scanning) gamepad() })
+  buildShelf()
+  audioState()
+  screenState()
+  home(false)
+})()
+</script>
+</body>
+</html>
+
+
+
+
