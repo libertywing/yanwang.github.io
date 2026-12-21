@@ -1,0 +1,293 @@
+{
+  "schema": 1,
+  "build": "canonical-v11",
+  "title": "五章动作档案 · 整体重制 v11",
+  "purpose": "登记每章动作素材，并区分已在主片时间码触发并经过逐帧核对的镜头与动作档案回看的候选镜头。v10 使用付费额度 HappyWan 重做第一章原本命中镜头，并保留第二章坏帧修复。",
+  "playback": "档案播放器默认静音，主片对白和字幕不会混入档案播放器。",
+  "provider_policy": "后续付费补拍使用 HappyWan。四支 Seedance mini 素材在切换供应商前已下载并保留版本记录。",
+  "items": [
+    {
+      "id": "ch1_original_failure",
+      "label": "原本结局 · 咒语命中并坠入帷幕",
+      "chapters": [
+        1
+      ],
+      "category": "冲突",
+      "provider": "HappyWan · Alibaba DashScope 付费额度",
+      "asset": "media/actions/ch1_original_failure.mp4",
+      "note": "第一章开场对照镜头。付费额度 HappyWan 生成，展示原本被咒语击中、后退并穿过帷幕消失的结果，随后才进入本次闪避。",
+      "delivery": "automatic_cutaway",
+      "generation": {
+        "model": "wan3.0-video",
+        "resolution": "480P",
+        "duration": 5,
+        "first_frame": true,
+        "audio": false
+      }
+    },
+    {
+      "id": "ch1_current_dodge",
+      "label": "本次结局 · 侧身闪避",
+      "chapters": [
+        1
+      ],
+      "category": "冲突",
+      "provider": "本地重剪（现有动作母片）",
+      "asset": "media/actions/ch1_current_dodge.mp4",
+      "note": "紧接原本结局之后，明确展示本次仍站在帷幕前。",
+      "delivery": "automatic_cutaway"
+    },
+    {
+      "id": "broom_flight",
+      "label": "扫帚飞行与转场",
+      "chapters": [
+        1,
+        4,
+        5
+      ],
+      "category": "飞行",
+      "provider": "Seedance mini · 已下载",
+      "asset": "media/actions/broom_flight.mp4",
+      "note": "已对齐第四章“再走一趟马尔福庄园”的出行动作，作为飞行转场。",
+      "delivery": "automatic_cutaway"
+    },
+    {
+      "id": "ch1_e1",
+      "label": "施法失控",
+      "chapters": [
+        1
+      ],
+      "category": "施法",
+      "provider": "local_motion",
+      "asset": "media/actions/ch1_e1.mp4",
+      "note": "已被 v9 开场对照镜头替代，保留在动作档案供回看。",
+      "delivery": "archive_only"
+    },
+    {
+      "id": "ch1_e13",
+      "label": "拳套与门后的线索",
+      "chapters": [
+        1
+      ],
+      "category": "物件",
+      "provider": "local_motion",
+      "asset": "media/actions/ch1_e13.mp4",
+      "note": "寻找线索时的物件动作。",
+      "delivery": "automatic_cutaway"
+    },
+    {
+      "id": "ch1_e3",
+      "label": "闪避第二道咒语",
+      "chapters": [
+        1
+      ],
+      "category": "冲突",
+      "provider": "local_motion",
+      "asset": "media/actions/ch1_e3.mp4",
+      "note": "已被 v9 开场对照镜头替代，保留在动作档案供回看。",
+      "delivery": "archive_only"
+    },
+    {
+      "id": "ch2_e10_combat",
+      "label": "第四道咒语 · 刀叉腾空",
+      "chapters": [
+        2
+      ],
+      "category": "施法",
+      "provider": "HappyWan · Alibaba DashScope 付费额度",
+      "asset": "media/actions/ch2_e10_combat.mp4",
+      "note": "已替换为付费额度 HappyWan 生成的完整施法镜头。小天狼星向仍未打开的吊坠盒施法，刀叉整体升空并悬停。",
+      "delivery": "automatic_cutaway",
+      "generation": {
+        "model": "wan3.0-video",
+        "resolution": "480P",
+        "duration": 5,
+        "first_frame": true,
+        "audio": false
+      }
+    },
+    {
+      "id": "ch2_e13",
+      "label": "克利切的反应",
+      "chapters": [
+        2
+      ],
+      "category": "表演",
+      "provider": "local_motion",
+      "asset": "media/actions/ch2_e13.mp4",
+      "note": "关键物件变化后的角色反应。 当前仅在动作档案回看，未自动叠加到主片。",
+      "delivery": "archive_only"
+    },
+    {
+      "id": "ch2_e3",
+      "label": "厨房物件冲突",
+      "chapters": [
+        2
+      ],
+      "category": "冲突",
+      "provider": "local_motion",
+      "asset": "media/actions/ch2_e3.mp4",
+      "note": "厨房段落的动作补充。 当前仅在动作档案回看，未自动叠加到主片。",
+      "delivery": "archive_only"
+    },
+    {
+      "id": "ch3_e24",
+      "label": "列车回忆与咒语之后",
+      "chapters": [
+        3
+      ],
+      "category": "回忆",
+      "provider": "local_motion",
+      "asset": "media/actions/ch3_e24.mp4",
+      "note": "回忆段落中的施法后果。 当前仅在动作档案回看，未自动叠加到主片。",
+      "delivery": "archive_only"
+    },
+    {
+      "id": "ch3_e56",
+      "label": "档案桌上的追查动作",
+      "chapters": [
+        3
+      ],
+      "category": "探查",
+      "provider": "local_motion",
+      "asset": "media/actions/ch3_e56.mp4",
+      "note": "翻找和整理证据的动作。 当前仅在动作档案回看，未自动叠加到主片。",
+      "delivery": "archive_only"
+    },
+    {
+      "id": "ch3_e83",
+      "label": "报纸揭示旧案",
+      "chapters": [
+        3
+      ],
+      "category": "线索",
+      "provider": "local_motion",
+      "asset": "media/actions/ch3_e83.mp4",
+      "note": "报纸线索揭示的视觉证据。 当前仅在动作档案回看，未自动叠加到主片。",
+      "delivery": "archive_only"
+    },
+    {
+      "id": "ch4_e19",
+      "label": "信件与物件交接",
+      "chapters": [
+        4
+      ],
+      "category": "物件",
+      "provider": "local_motion",
+      "asset": "media/actions/ch4_e19.mp4",
+      "note": "信件段落的交接动作。 当前仅在动作档案回看，未自动叠加到主片。",
+      "delivery": "archive_only"
+    },
+    {
+      "id": "ch4_e20_combat",
+      "label": "盥洗室冲突与施法反应",
+      "chapters": [
+        4
+      ],
+      "category": "冲突",
+      "provider": "local_motion",
+      "asset": "media/actions/ch4_e20_combat.mp4",
+      "note": "第四章冲突母片的动作补充。 当前仅在动作档案回看，未自动叠加到主片。",
+      "delivery": "archive_only"
+    },
+    {
+      "id": "ch5_e11",
+      "label": "楼梯转角追赶",
+      "chapters": [
+        5
+      ],
+      "category": "追赶",
+      "provider": "local_motion",
+      "asset": "media/actions/ch5_e11.mp4",
+      "note": "走廊和楼梯之间的追赶动作。 当前仅在动作档案回看，未自动叠加到主片。",
+      "delivery": "archive_only"
+    },
+    {
+      "id": "ch5_e16",
+      "label": "走廊交换与物件变化",
+      "chapters": [
+        5
+      ],
+      "category": "物件",
+      "provider": "local_motion",
+      "asset": "media/actions/ch5_e16.mp4",
+      "note": "走廊交接时的物件变化。 当前仅在动作档案回看，未自动叠加到主片。",
+      "delivery": "archive_only"
+    },
+    {
+      "id": "forbidden_forest_adventure",
+      "label": "禁林探险与暗处移动",
+      "chapters": [
+        3,
+        4
+      ],
+      "category": "探险",
+      "provider": "Seedance mini · 已下载",
+      "asset": "media/actions/forbidden_forest_adventure.mp4",
+      "note": "已对齐第三章 5:16 左右的墓地与断枝追查段，作为禁林探险插入。",
+      "delivery": "automatic_cutaway"
+    },
+    {
+      "id": "happywan_ch2_kitchen",
+      "label": "厨房冲突",
+      "chapters": [
+        2
+      ],
+      "category": "冲突",
+      "provider": "HappyWan",
+      "asset": "media/actions/happywan_ch2_kitchen.mp4",
+      "note": "厨房里争夺物件的动态镜头。 当前仅在动作档案回看，未自动叠加到主片。",
+      "delivery": "archive_only"
+    },
+    {
+      "id": "happywan_ch3_archive",
+      "label": "档案追查",
+      "chapters": [
+        3
+      ],
+      "category": "探查",
+      "provider": "HappyWan",
+      "asset": "media/actions/happywan_ch3_archive.mp4",
+      "note": "档案查找和翻阅的动态镜头。",
+      "delivery": "archive_only"
+    },
+    {
+      "id": "happywan_ch4_sirius",
+      "label": "教父的反应",
+      "chapters": [
+        4
+      ],
+      "category": "表演",
+      "provider": "HappyWan",
+      "asset": "media/actions/happywan_ch4_sirius.mp4",
+      "note": "教父收到线索后的动态反应。 当前仅在动作档案回看，未自动叠加到主片。",
+      "delivery": "archive_only"
+    },
+    {
+      "id": "quidditch_match",
+      "label": "魁地奇追逐",
+      "chapters": [
+        3,
+        5
+      ],
+      "category": "魁地奇",
+      "provider": "Seedance mini · 已下载",
+      "asset": "media/actions/quidditch_match.mp4",
+      "note": "已对齐第三章报纸体育版面之后的魁地奇回忆插入，避免放在普通对话上。",
+      "delivery": "automatic_cutaway"
+    },
+    {
+      "id": "ron_poisoning",
+      "label": "罗恩中毒后的医院救援线索",
+      "chapters": [
+        2,
+        4
+      ],
+      "category": "救援",
+      "provider": "Seedance mini · 已下载",
+      "asset": "media/actions/ron_poisoning.mp4",
+      "note": "已对齐第四章字幕明确提到“罗恩还躺在校医院里”的 1:42 左右，作为医院救援回忆。",
+      "delivery": "automatic_cutaway"
+    }
+  ]
+}
