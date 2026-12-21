@@ -525,11 +525,11 @@
     "assets/step.mp3": "f2b3c2231a4f14c645f15b5d98d07e6f07b8345852568a5d4d6d2295ed200322",
     "assets/turn.mp3": "283a375695c9156652e4f2f8f032332d8e06afd430c3a51efbd7bd9abfc018b6",
     "CHANGELOG.md": "af9cd9473c57390b1afb77ed84a06d7eb5981ac07dc29e207894b6dc53fc3a2c",
-    "index.html": "0181f03946edae009efd6fc19b714cf37bc4d76522f4ac103a3ef9711ffe20fc",
+    "index.html": "d228b1ab150675713fdbe5e4cdc624a06da84cdc110a7afc0b5752c0ede9fd48",
     "investigation_manifest_v1.json": "dcfcb5139c5a6559a123d88158ca5a4943f99d17d63b2883fa0a458bea6c6e59",
     "media/01.mp4": "6d293bb673bb4477a118f693942c37c486da214635dc5a4352124ef8a4c02199",
     "media/02.mp4": "8683583b1f9695c9ac891d7de159a5f56c37963eaaf116d492afb3891f3fbb45",
-    "media/03.mp4": "aff0659649f77c636cb9331bd2301455728ef5a4f03b7069d2cb4566923403d4",
+    "media/03.mp4": "76f9ba3e03132d054115b78afd7c31745540a3e32899f211a640b8705e5aa49f",
     "media/04.mp4": "135bf0c71352e6b6e442b302585a7f1be1868e643f876ddb34f315bf825ac871",
     "media/05.mp4": "c1bf24ccd8d91de60297ea4915cd5b4b4450eae951a23501d6d94ef012ff4df5",
     "media/actions/broom_flight.mp4": "16005f7e78e49712e92febbc523dd62d234e398091c0705ebb3f8d892056744b",
@@ -559,7 +559,7 @@
     "README.md": "75a574f04a534b3705107ba642343f2bc91f23d08649a2a9028767e8c69dff37",
     "script_scenes_v1.json": "130aa6e0ca38cb5f16856d0830f25a9cadddec2c4ca1f4c2a2e2e740f4856a3c",
     "tools/verify_investigation.ps1": "9b4af6de331e99bc40ab5cef657d127701f7f80c8c5c8f66dd4998a16747d5c4",
-    "tools/verify_release.ps1": "b206f80579eeb7c5b4e6cbba6d17767e6087c09f57154e5ca27256323ff2bbe9",
+    "tools/verify_release.ps1": "6e488ccb9d0b3524b5570acb069b90cc9a636f1303dc83b4e86adfa700efead4",
     "使用说明.md": "d4fda3c6eeb281d8309181cedcf15ad2cd2d19539629298409c6b768213518e8",
     "剧情脚本·五章平行宇宙旁观者版-v1.md": "1d35adb3028c0e44b6ba24da528e3274138b700d2d24171acd84d7122ba46335",
     "调查设计·五章平行宇宙旁观者版-v1.md": "bf71f2b66a448f607124d7244a23310fe304d3c036a41f5e504b2734ee690cd5"
@@ -574,7 +574,7 @@
     "v12: aligned action videos inserted into main chapter media at full duration",
     "v12: chapter gates and directory durations shifted after insertions"
   ],
-  "mediaVersion": "physical-v14-public|6d293bb673bb4477a118f693942c37c486da214635dc5a4352124ef8a4c02199|8683583b1f9695c9ac891d7de159a5f56c37963eaaf116d492afb3891f3fbb45|aff0659649f77c636cb9331bd2301455728ef5a4f03b7069d2cb4566923403d4|135bf0c71352e6b6e442b302585a7f1be1868e643f876ddb34f315bf825ac871|c1bf24ccd8d91de60297ea4915cd5b4b4450eae951a23501d6d94ef012ff4df5",
+  "mediaVersion": "physical-v14-public|6d293bb673bb4477a118f693942c37c486da214635dc5a4352124ef8a4c02199|8683583b1f9695c9ac891d7de159a5f56c37963eaaf116d492afb3891f3fbb45|76f9ba3e03132d054115b78afd7c31745540a3e32899f211a640b8705e5aa49f|135bf0c71352e6b6e442b302585a7f1be1868e643f876ddb34f315bf825ac871|c1bf24ccd8d91de60297ea4915cd5b4b4450eae951a23501d6d94ef012ff4df5",
   "mediaFiles": [
     {
       "file": "media/01.mp4",
@@ -881,7 +881,7 @@
   },
   "publicCompression": {
     "codec": "H.264/AAC",
-    "videoCrf": 29,
+    "videoCrf": "29/30 with 800x450 ch3 fallback",
     "note": "公网副本为同一物理重剪视频的低码率静态发布编码，章节时长保持不变"
   }
 }
