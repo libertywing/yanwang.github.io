@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "build": "script-v1",
+  "title": "五章剧本 · 平行宇宙旁观者版",
+  "viewpoint": {
+    "player": "harry_observer",
+    "status": "proposed",
+    "rule": "主线结果固定，玩家通过观察动作确认因果"
+  },
+  "choicePolicy": {
+    "current": "observer_only",
+    "future": "observation_order_only",
+    "forbidden": "改变主线生死与人物动机"
+  },
+  "chapters": [
+    {
+      "n": 1,
+      "title": "钉子",
+      "scenes": [
+        {
+          "id": "ch1_s1_veil_branch",
+          "order": 1,
+          "storyEvent": "原本命中与本次闪避的生死分叉",
+          "mustShow": true,
+          "delivery": "integrated_main_video",
+          "sourceAssets": [
+            "media/actions/ch1_original_failure.mp4",
+            "media/actions/ch1_current_dodge.mp4"
+          ],
+          "interaction": "回到那一秒",
+          "note": "先给原本结局，再回到本次闪避，不能让观众误以为两次都是同一结果"
+        },
+        {
+          "id": "ch1_s2_room_map",
+          "order": 2,
+          "storyEvent": "哈利和小天狼星离开魔法部，房间留下地图和物件",
+          "mustShow": true,
+          "delivery": "main_video",
+          "sourceAssets": [
+            "media/01.mp4"
+          ],
+          "interaction": "拿起双面镜"
+        },
+        {
+          "id": "ch1_s3_hook_glove",
+          "order": 3,
+          "storyEvent": "门后的钉子和旧拳套成为继续调查的证据",
+          "mustShow": true,
+          "delivery": "integrated_main_video",
+          "sourceAssets": [
+            "media/actions/ch1_e13.mp4"
+          ],
+          "interaction": "画钩、摘拳套、挂回拳套"
+        },
+        {
+          "id": "ch1_s4_mirror_close",
+          "order": 4,
+          "storyEvent": "镜子短暂亮起，观察者把线索藏回房间",
+          "mustShow": true,
+          "delivery": "main_video",
+          "sourceAssets": [
+            "media/01.mp4"
+          ],
+          "interaction": "把镜子藏回枕头下"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "扔掉的东西",
+      "scenes": [
+        {
+          "id": "ch2_s1_kitchen_object",
+          "order": 1,
+          "storyEvent": "克利切要留下，小天狼星要丢掉，挂坠盒保持关闭",
+          "mustShow": true,
+          "delivery": "main_video",
+          "sourceAssets": [
+            "media/02.mp4"
+          ],
+          "interaction": "提醒不要打开、放进麻袋"
+        },
+        {
+          "id": "ch2_s2_fourth_spell",
+          "order": 2,
+          "storyEvent": "第四道咒语让刀叉升空，挂坠盒没有打开",
+          "mustShow": true,
+          "delivery": "integrated_main_video",
+          "sourceAssets": [
+            "media/actions/ch2_e10_combat.mp4"
+          ],
+          "interaction": "试着打开、再试一次",
+          "note": "完整播放施法准备、升空、悬停和落下，禁止白色折线替代"
+        },
+        {
+          "id": "ch2_s3_name_letter",
+          "order": 3,
+          "storyEvent": "克利切说出名字，小天狼星开始写信",
+          "mustShow": true,
+          "delivery": "main_video",
+          "sourceAssets": [
+            "media/02.mp4"
+          ],
+          "interaction": "俯身听清名字、查看信件方向"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "照片",
+      "scenes": [
+        {
+          "id": "ch3_s1_ministry_interview",
+          "order": 1,
+          "storyEvent": "魔法部要求哈利接受一套已经写好的叙述",
+          "mustShow": true,
+          "delivery": "main_video",
+          "sourceAssets": [
+            "media/03.mp4"
+          ],
+          "interaction": "写名字、挽袖、指认已故、翻卷宗"
+        },
+        {
+          "id": "ch3_s2_rewrite_record",
+          "order": 2,
+          "storyEvent": "哈利补充呈人形、证人住处并签下口供",
+          "mustShow": true,
+          "delivery": "main_video",
+          "sourceAssets": [
+            "media/03.mp4"
+          ],
+          "interaction": "移动句子、划掉彼得说法、签名叠档案"
+        },
+        {
+          "id": "ch3_s3_forbidden_forest",
+          "order": 3,
+          "storyEvent": "禁林和墓地追查作为旧案现场证据出现",
+          "mustShow": true,
+          "delivery": "integrated_main_video",
+          "sourceAssets": [
+            "media/actions/forbidden_forest_adventure.mp4"
+          ],
+          "interaction": "观察暗处移动",
+          "note": "接在档案追查后完整播放"
+        },
+        {
+          "id": "ch3_s4_newspaper_quidditch",
+          "order": 4,
+          "storyEvent": "报纸体育版面触发魁地奇记忆，再回到照片小字",
+          "mustShow": true,
+          "delivery": "integrated_main_video",
+          "sourceAssets": [
+            "media/actions/quidditch_match.mp4"
+          ],
+          "interaction": "翻报纸、找布莱克、读照片小字",
+          "note": "魁地奇只在报纸版面之后出现"
+        },
+        {
+          "id": "ch3_s5_mirror_close",
+          "order": 5,
+          "storyEvent": "哈利举起双面镜，把改过的第一页抚平",
+          "mustShow": true,
+          "delivery": "main_video",
+          "sourceAssets": [
+            "media/03.mp4"
+          ],
+          "interaction": "举镜、抚平第一页"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "两封信",
+      "scenes": [
+        {
+          "id": "ch4_s1_first_letter",
+          "order": 1,
+          "storyEvent": "小天狼星写信给纳西莎，越过旧家族边界",
+          "mustShow": true,
+          "delivery": "main_video",
+          "sourceAssets": [
+            "media/04.mp4"
+          ],
+          "interaction": "查看线索、用婚后姓署名、让克利切交信"
+        },
+        {
+          "id": "ch4_s2_ron_rescue",
+          "order": 2,
+          "storyEvent": "罗恩中毒后的校医院救援让救人代价具体化",
+          "mustShow": true,
+          "delivery": "integrated_main_video",
+          "sourceAssets": [
+            "media/actions/ron_poisoning.mp4"
+          ],
+          "interaction": "观察救援记忆",
+          "note": "接在明确提到校医院的对白之后"
+        },
+        {
+          "id": "ch4_s3_save_malfoy",
+          "order": 3,
+          "storyEvent": "哈利追问为什么要救马尔福，小天狼星给出不美化德拉科的理由",
+          "mustShow": true,
+          "delivery": "main_video",
+          "sourceAssets": [
+            "media/04.mp4"
+          ],
+          "interaction": "镜中提问、扣下镜子、翻回镜子"
+        },
+        {
+          "id": "ch4_s4_flight_manor",
+          "order": 4,
+          "storyEvent": "小天狼星再次前往马尔福庄园，飞行成为空间转场",
+          "mustShow": true,
+          "delivery": "integrated_main_video",
+          "sourceAssets": [
+            "media/actions/broom_flight.mp4"
+          ],
+          "interaction": "再走一趟马尔福庄园"
+        },
+        {
+          "id": "ch4_s5_slip",
+          "order": 5,
+          "storyEvent": "被撕下的窄纸条提供继续救援的路线",
+          "mustShow": true,
+          "delivery": "main_video",
+          "sourceAssets": [
+            "media/04.mp4"
+          ],
+          "interaction": "接过纸条"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "title": "借一下",
+      "scenes": [
+        {
+          "id": "ch5_s1_borrow_mirror",
+          "order": 1,
+          "storyEvent": "德拉科借走双面镜，观察者把镜子交出去",
+          "mustShow": true,
+          "delivery": "main_video",
+          "sourceAssets": [
+            "media/05.mp4"
+          ],
+          "interaction": "拿镜子、退到门边、让他递给纳西莎"
+        },
+        {
+          "id": "ch5_s2_corridor_wait",
+          "order": 2,
+          "storyEvent": "哈利退到走廊，选择不偷听",
+          "mustShow": true,
+          "delivery": "main_video",
+          "sourceAssets": [
+            "media/05.mp4"
+          ],
+          "interaction": "走到走廊尽头、等待开口"
+        },
+        {
+          "id": "ch5_s3_unheard_sentence",
+          "order": 3,
+          "storyEvent": "镜框在掌心留下红印，一句未听见的话把时间线留给后续",
+          "mustShow": true,
+          "delivery": "main_video",
+          "sourceAssets": [
+            "media/05.mp4"
+          ],
+          "interaction": "先别往回抽",
+          "note": "保持安静收束，不强行插入追赶动作"
+        }
+      ]
+    }
+  ],
+  "releaseGates": [
+    "每个 mustShow 场次在主片或明确标记的完整动作素材中可达",
+    "integrated_main_video 场次不可再由 cutaway 浮层重复播放",
+    "章节时长以完整插入后的媒体元数据为准",
+    "五章从头到尾播放一次后再发布"
+  ]
+}
