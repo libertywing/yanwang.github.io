@@ -1,0 +1,389 @@
+{
+  "schema": 1,
+  "build": "investigation-v13",
+  "policy": "v13 在 canonical-v12 完整时长主片上接入证据册，动作覆盖与调查证据映射分开验收。",
+  "events": [
+    {
+      "id": "ch1_spell_misfire",
+      "chapter": 1,
+      "label": "原本结局：咒语命中并坠入帷幕",
+      "asset": "media/actions/ch1_original_failure.mp4",
+      "window": [
+        8.8,
+        13.8
+      ],
+      "status": "integrated_main_video",
+      "automatic": true,
+      "provider": "HappyWan · Alibaba DashScope 付费额度",
+      "generation": {
+        "model": "wan3.0-video",
+        "resolution": "480P",
+        "duration": 5,
+        "first_frame": true,
+        "audio": false
+      },
+      "originalWindow": [
+        8.8,
+        13.8
+      ],
+      "integratedChapter": 1,
+      "insertedDuration": 5.0
+    },
+    {
+      "id": "ch1_spell_dodge",
+      "chapter": 1,
+      "label": "本次结局：侧身闪开并留在帷幕前",
+      "asset": "media/actions/ch1_current_dodge.mp4",
+      "window": [
+        20.0,
+        22.92
+      ],
+      "status": "integrated_main_video",
+      "automatic": true,
+      "originalWindow": [
+        15.0,
+        19.2
+      ],
+      "integratedChapter": 1,
+      "insertedDuration": 2.92
+    },
+    {
+      "id": "ch1_flight_memory",
+      "chapter": 1,
+      "label": "扫帚飞行回忆",
+      "asset": "media/actions/broom_flight.mp4",
+      "window": [
+        213.44,
+        218.48
+      ],
+      "status": "integrated_main_video",
+      "automatic": true,
+      "originalWindow": [
+        31.5,
+        36.8
+      ],
+      "integratedChapter": 4,
+      "insertedDuration": 5.04
+    },
+    {
+      "id": "ch2_locket_spell",
+      "chapter": 2,
+      "label": "第四道咒语：吊坠盒未开，刀叉腾空",
+      "asset": "media/actions/ch2_e10_combat.mp4",
+      "window": [
+        55.4,
+        60.4
+      ],
+      "status": "integrated_main_video",
+      "provider": "HappyWan · Alibaba DashScope 付费额度",
+      "automatic": true,
+      "generation": {
+        "model": "wan3.0-video",
+        "resolution": "480P",
+        "duration": 5,
+        "first_frame": true,
+        "audio": false
+      },
+      "originalWindow": [
+        55.4,
+        60.4
+      ],
+      "integratedChapter": 2,
+      "insertedDuration": 5.0
+    },
+    {
+      "id": "ch2_kitchen_conflict",
+      "chapter": 2,
+      "label": "厨房冲突与物件被夺走",
+      "asset": "media/actions/happywan_ch2_kitchen.mp4",
+      "window": [
+        7.2,
+        12.0
+      ],
+      "status": "archive_only",
+      "provider": "HappyWan",
+      "automatic": false
+    },
+    {
+      "id": "ch2_ron_poisoning",
+      "chapter": 2,
+      "label": "罗恩中毒后的医院救援线索",
+      "asset": "media/actions/ron_poisoning.mp4",
+      "window": [
+        101.5,
+        106.54
+      ],
+      "status": "integrated_main_video",
+      "provider": "Seedance mini, generated before provider switch",
+      "automatic": true,
+      "originalWindow": [
+        83.5,
+        89.5
+      ],
+      "integratedChapter": 4,
+      "insertedDuration": 5.04
+    },
+    {
+      "id": "ch3_forest_expedition",
+      "chapter": 3,
+      "label": "禁林探险",
+      "asset": "media/actions/forbidden_forest_adventure.mp4",
+      "window": [
+        315.6,
+        320.64
+      ],
+      "status": "integrated_main_video",
+      "automatic": true,
+      "originalWindow": [
+        315.6,
+        323.0
+      ],
+      "integratedChapter": 3,
+      "insertedDuration": 5.04
+    },
+    {
+      "id": "ch3_quidditch_chase",
+      "chapter": 3,
+      "label": "魁地奇追逐",
+      "asset": "media/actions/quidditch_match.mp4",
+      "window": [
+        523.74,
+        528.78
+      ],
+      "status": "integrated_main_video",
+      "automatic": true,
+      "originalWindow": [
+        518.7,
+        526.0
+      ],
+      "integratedChapter": 3,
+      "insertedDuration": 5.04
+    },
+    {
+      "id": "ch3_evidence_search",
+      "chapter": 3,
+      "label": "翻动证据追查线索",
+      "asset": "media/actions/happywan_ch3_archive.mp4",
+      "window": [
+        468.0,
+        475.0
+      ],
+      "status": "archive_only",
+      "provider": "HappyWan",
+      "automatic": false
+    },
+    {
+      "id": "ch4_bathroom_duel",
+      "chapter": 4,
+      "label": "盥洗室冲突",
+      "asset": "media/04.mp4",
+      "window": [
+        0.0,
+        233.0
+      ],
+      "status": "covered",
+      "automatic": false
+    },
+    {
+      "id": "ch4_ron_hospital_echo",
+      "chapter": 4,
+      "label": "罗恩中毒后的校医院救援回忆",
+      "asset": "media/actions/ron_poisoning.mp4",
+      "window": [
+        101.5,
+        106.54
+      ],
+      "status": "integrated_main_video",
+      "automatic": true,
+      "originalWindow": [
+        101.5,
+        106.3
+      ],
+      "integratedChapter": 4,
+      "insertedDuration": 5.04
+    },
+    {
+      "id": "ch4_sirius_reaction",
+      "chapter": 4,
+      "label": "教父的反应",
+      "asset": "media/actions/happywan_ch4_sirius.mp4",
+      "window": [
+        13.0,
+        19.0
+      ],
+      "status": "archive_only",
+      "provider": "HappyWan",
+      "automatic": false
+    },
+    {
+      "id": "ch4_flight_transition",
+      "chapter": 4,
+      "label": "前往马尔福庄园的飞行转场",
+      "asset": "media/actions/broom_flight.mp4",
+      "window": [
+        213.44,
+        218.48
+      ],
+      "status": "integrated_main_video",
+      "automatic": true,
+      "originalWindow": [
+        208.4,
+        214.8
+      ],
+      "integratedChapter": 4,
+      "insertedDuration": 5.04
+    },
+    {
+      "id": "ch5_broom_departure",
+      "chapter": 5,
+      "label": "离开城堡的飞行",
+      "asset": "media/actions/broom_flight.mp4",
+      "window": [
+        213.44,
+        218.48
+      ],
+      "status": "integrated_main_video",
+      "automatic": true,
+      "originalWindow": [
+        7.0,
+        13.0
+      ],
+      "integratedChapter": 4,
+      "insertedDuration": 5.04
+    },
+    {
+      "id": "ch5_stair_chase",
+      "chapter": 5,
+      "label": "楼梯转角追赶",
+      "asset": "media/actions/ch5_e11.mp4",
+      "window": [
+        68.0,
+        75.0
+      ],
+      "status": "archive_only",
+      "automatic": false
+    },
+    {
+      "id": "ch5_quidditch_memory",
+      "chapter": 5,
+      "label": "球场追逐回忆",
+      "asset": "media/actions/quidditch_match.mp4",
+      "window": [
+        523.74,
+        528.78
+      ],
+      "status": "integrated_main_video",
+      "automatic": true,
+      "originalWindow": [
+        80.0,
+        86.0
+      ],
+      "integratedChapter": 3,
+      "insertedDuration": 5.04
+    }
+  ],
+  "future_gate_examples": [
+    {
+      "id": "ron_poisoning_full_sequence",
+      "label": "罗恩中毒完整经过",
+      "required_checks": [
+        "起因",
+        "中毒反应",
+        "同伴发现",
+        "治疗结果"
+      ],
+      "status": "archive_only_pending_context_anchor"
+    },
+    {
+      "id": "quidditch_full_match",
+      "label": "魁地奇完整比赛",
+      "required_checks": [
+        "出场",
+        "追球",
+        "闪避",
+        "得分或失败"
+      ],
+      "status": "archive_only_pending_context_anchor"
+    },
+    {
+      "id": "flight_full_sequence",
+      "label": "完整飞行段落",
+      "required_checks": [
+        "起飞",
+        "上升",
+        "转向",
+        "落地或转场"
+      ],
+      "status": "covered_anchor_only_full_sequence_pending"
+    }
+  ],
+  "release_blockers": [],
+  "provider_policy": {
+    "current": "新开场镜头已使用付费额度 HappyWan 生成并逐帧检查。",
+    "existing_assets": [
+      "HappyWan",
+      "local_motion"
+    ],
+    "seedance_note": "四支 Seedance mini 素材在切换供应商前已下载并保留版本记录"
+  },
+  "actionCatalog": "action_catalog.json",
+  "integratedInsertions": {
+    "1": [
+      {
+        "originalStart": 8.8,
+        "newStart": 8.8,
+        "duration": 5.0,
+        "asset": "media/actions/ch1_original_failure.mp4"
+      },
+      {
+        "originalStart": 15.0,
+        "newStart": 20.0,
+        "duration": 2.92,
+        "asset": "media/actions/ch1_current_dodge.mp4"
+      },
+      {
+        "originalStart": 78.2,
+        "newStart": 86.12,
+        "duration": 4.71,
+        "asset": "media/actions/ch1_e13.mp4"
+      }
+    ],
+    "2": [
+      {
+        "originalStart": 55.4,
+        "newStart": 55.4,
+        "duration": 5.0,
+        "asset": "media/actions/ch2_e10_combat.mp4"
+      }
+    ],
+    "3": [
+      {
+        "originalStart": 315.6,
+        "newStart": 315.6,
+        "duration": 5.04,
+        "asset": "media/actions/forbidden_forest_adventure.mp4"
+      },
+      {
+        "originalStart": 518.7,
+        "newStart": 523.74,
+        "duration": 5.04,
+        "asset": "media/actions/quidditch_match.mp4"
+      }
+    ],
+    "4": [
+      {
+        "originalStart": 101.5,
+        "newStart": 101.5,
+        "duration": 5.04,
+        "asset": "media/actions/ron_poisoning.mp4"
+      },
+      {
+        "originalStart": 208.4,
+        "newStart": 213.44,
+        "duration": 5.04,
+        "asset": "media/actions/broom_flight.mp4"
+      }
+    ],
+    "5": []
+  }
+}
