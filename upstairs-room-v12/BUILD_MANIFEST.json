@@ -556,7 +556,10 @@
     "README.md": "cbc7505c902aee53db1a7e8381f7c11eda97bb69135eb50fb91f58a78eeda345",
     "tools/verify_release.ps1": "085f92ff1a075340479bb575ecdd8a04a263971de5a2a4b0861683d922a20048",
     "使用说明.md": "2b812d3cddc9f9a038feebb95ae0ce3fd778f94eeced3288cbcef65e113f9a23",
-    "PUBLIC_BUILD.md": "58bcbcb225d09270c1e67526d92f436324f7bdd0df5498b653c6c4d8202354a9"
+    "PUBLIC_BUILD.md": "58bcbcb225d09270c1e67526d92f436324f7bdd0df5498b653c6c4d8202354a9",
+    "script/剧情脚本·五章平行宇宙旁观者版-v1.md": "1d35adb3028c0e44b6ba24da528e3274138b700d2d24171acd84d7122ba46335",
+    "script/script_scenes_v1.json": "130aa6e0ca38cb5f16856d0830f25a9cadddec2c4ca1f4c2a2e2e740f4856a3c",
+    "BUILD_MANIFEST.json": "87dad3d9f9e619f3ddbe49a270b7321e239578f824d5d9095b102f225a06b800"
   },
   "fixes": [
     "第一章 14.35 至 17.35 秒恢复红色施法光束与火花场景层",
@@ -772,5 +775,12 @@
       }
     ],
     "5": []
+  },
+  "script": {
+    "document": "script/剧情脚本·五章平行宇宙旁观者版-v1.md",
+    "sceneManifest": "script/script_scenes_v1.json",
+    "version": "v1",
+    "viewpoint": "harry_observer",
+    "choicePolicy": "observer_only"
   }
 }
