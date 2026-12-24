@@ -5,16 +5,16 @@ description: Independent Researcher
 
 I’m an independent researcher studying how language models learn from experience. My work explores what a model should keep in context, what it can forget, and what it can store in its weights.
 
-Previously, I was a principal research scientist at Tencent AI Lab, where I led research on long-term memory architectures with the Hunyuan team. At miHoYo (2022–2024), I worked on role-playing language models. Before that, I studied retrieval-augmented generation at Tencent AI Lab (2017–2022). I received my Ph.D. from City University of Hong Kong in 2017, advised by Prof. Hanxiong Li.
+Previously, I was a principal research scientist at Tencent AI Lab, where I led research on long-term memory architectures with the Hunyuan team. At miHoYo (2022–2024), I worked on role-playing language models. Before that, I studied retrieval-augmented generation at Tencent AI Lab (2017–2022). I received my Ph.D. from City University of Hong Kong in July 2017 under the supervision of Prof. Hanxiong Li.
 
-yanwang.branden (at) gmail.com · [GitHub](https://github.com/libertywing) &nbsp; · &nbsp; [Hugging Face](https://huggingface.co/libertywing)
+yanwang.branden (at) gmail.com · [GitHub](https://github.com/libertywing) · [Hugging Face](https://huggingface.co/libertywing)
 
 [News](#news) · [Selected publications](#selected-publications) · [Interns](#interns) · [Collaborators](#collaborators)
 
 ## News
 
-- **Dec 2026** · [Endless-Harness](https://arxiv.org/abs/2612.22220) adds a Context Manager and a Skill Router to DeepSeek Harness (DSH). With DeepSeek-V4.1-Flash, the Context Manager alone gave an 11.6% mean relative gain over standard DSH across four scientific benchmarks.
-- **Nov 2026** · [Loop Residuals](https://arxiv.org/abs/2611.31094) let a pretrained model reuse the outputs of earlier passes through the same layers. At 2× compute, Qwen3-30B-A3B-Base averaged 60.6 across five benchmarks with LoopRes, up from 55.1 with supervised fine-tuning.
+- **Dec 2026** · [Endless-Harness](https://arxiv.org/abs/2612.22220) adds a Context Manager and a Skill Router to DeepSeek Harness (DSH). On four scientific benchmarks, the Context Manager alone improved scores by an average of 11.6% relative to standard DSH with DeepSeek-V4.1-Flash.
+- **Nov 2026** · [Loop Residuals](https://arxiv.org/abs/2611.31094) let a pretrained model reuse the outputs of earlier passes through the same layers. At 2× compute on Qwen3-30B-A3B-Base, LoopRes scored 60.6 on average across five benchmarks, up from 55.1 with supervised fine-tuning.
 - **Oct 2026** · I released [TraceForge](https://arxiv.org/abs/2610.29680). Given a prompt and a teacher’s answer, it generates a reasoning trace in the style of the student model’s family. The [training data](https://huggingface.co/datasets/libertywing/TraceForge-Fable-5-Reasoning-Cursor) are available on Hugging Face.
 - **Jul 2026** · [HiLS-Attention](https://arxiv.org/abs/2607.02980) learns which passages to retrieve as it learns to predict the next token.
 - **Jul 2026** · DeepSeek’s [DSpark paper](https://arxiv.org/abs/2607.05147) cites [AutoMTP](https://github.com/Zacks917/AutoMTP_vLLM), a vLLM implementation that predicts when to stop drafting tokens during speculative decoding.
@@ -27,17 +27,19 @@ yanwang.branden (at) gmail.com · [GitHub](https://github.com/libertywing) &nbsp
 - **Nov 2025** · We introduced [The End of Manual Decoding](https://arxiv.org/abs/2510.26697), now an ICLR 2026 paper.
 - **Sep 2025** · I spoke with [机器之心](https://mp.weixin.qq.com/s/HYoyAJ5tV5FivXqeL0Vqjw) about the future of language model memory.
 - **Jul 2025** · [Predicting Events in MOBA Games](https://arxiv.org/abs/2012.09424) received a **Best Paper Award nomination** from IEEE Transactions on Games.
-- **May 2025** · I announced my IJCAI 2025 tutorial on hallucinations in role-playing language models.
+- **May 2025** · We announced our IJCAI 2025 tutorial on hallucinations in role-playing language models.
 - **Jan 2025** · Our work on parallel context encoding includes [Block-Attention](https://arxiv.org/abs/2409.15355) and [Attention Entropy](https://aclanthology.org/2025.acl-long.485/).
 - **Jul 2024** · COLM accepted our [Temp-LoRA paper](https://arxiv.org/abs/2401.11504), first released in January 2024.
 - **Nov 2023** · [Large Language Models Meet Harry Potter](https://aclanthology.org/2023.findings-emnlp.570/) appeared in Findings of EMNLP.
 - **Jan 2023** · ICLR accepted [Copy Is All You Need](https://arxiv.org/abs/2307.06962).
 - **Sep 2022** · NeurIPS accepted [A Contrastive Framework for Neural Text Generation](https://arxiv.org/abs/2202.06417).
-- **2022** · I organized tutorials on retrieval-augmented text generation at CCL, SIGIR and IJCAI.
+- **2022** · We organized tutorials on retrieval-augmented text generation at CCL, SIGIR and IJCAI.
 - **Apr 2022** · We launched [Effidit (文涌)](https://effidit.qq.com/), an AI writing assistant.
 - **Jul 2021** · [Neural Machine Translation with Monolingual Translation Memory](https://aclanthology.org/2021.acl-long.567/) won an **ACL Outstanding Paper Award**.
 
 </details>
+
+<a id="selected-publications-corresponding-author-or-project-lead"></a>
 
 ## Selected Publications
 
@@ -47,7 +49,7 @@ yanwang.branden (at) gmail.com · [GitHub](https://github.com/libertywing) &nbsp
 
 ### Memory and Long Context
 
-In [Temp-LoRA](https://arxiv.org/abs/2401.11504), we trained a temporary adapter on earlier passages as the model generated a book or translated a document. This let the model use earlier text after it left the context window. Our later work explores how models can manage that memory themselves.
+In [Temp-LoRA](https://arxiv.org/abs/2401.11504), we trained a temporary adapter on earlier passages during generation. This let a model draw on text that had already left its context window. Our later work asks how models can decide for themselves what to remember.
 
 - [Hierarchical Sparse Attention Done Right: Toward Infinite Context Modeling](https://arxiv.org/abs/2607.02980). arXiv 2026. [Code](https://github.com/Tencent-Hunyuan/HiLS-Attention) · [Model](https://huggingface.co/tencent/HiLS-Attention-7B)
   <br>Xiang Hu, Xinyu Wei, Hao Gu, Minshen Zhang, Tian Liang, Huayang Li, Lei Zhu, **Yan Wang**, Sirui Han, Yushi Bai, Kewei Tu, Haitao Mi, Leo Liang.
@@ -70,10 +72,12 @@ In [Temp-LoRA](https://arxiv.org/abs/2401.11504), we trained a temporary adapter
 - [Attention Entropy is a Key Factor: An Analysis of Parallel Context Encoding with Full-attention-based Pre-trained Language Models](https://arxiv.org/abs/2412.16545). ACL 2025. [Proceedings](https://aclanthology.org/2025.acl-long.485/)
   <br>Zhisong Zhang, **Yan Wang**, Xinting Huang, Tianqing Fang, Hongming Zhang, Chenlong Deng, Shuaiyi Li, Dong Yu.
 
-- [With Greater Text Comes Greater Necessity: Inference-Time Training Helps Long Text Generation](https://arxiv.org/abs/2401.11504). COLM 2024. [Temp-LoRA code](https://github.com/TemporaryLoRA/Temp-LoRA)
+- [With Greater Text Comes Greater Necessity: Inference-Time Training Helps Long Text Generation](https://arxiv.org/abs/2401.11504). COLM 2024. [Temp-LoRA code](https://github.com/TemporaryLoRA/Temp-LoRA) · [QbitAI](https://www.qbitai.com/2024/02/118321.html)
   <br>**Yan Wang**, DM, Deng Cai.
 
 ### Agents and Reasoning
+
+How can an agent check a decision against evidence it saw thousands of steps ago? In [Endless-Harness](https://github.com/endless-frontic/endless-plugins), a second agent tracks the evidence in parallel. When it summarizes a passage, it keeps a link to the original so the main agent can check the details.
 
 - [Endless-Harness: Parallel Context Management and On-Demand Skill Routing for Long-Horizon Agents](https://arxiv.org/abs/2612.22220). arXiv 2026. [Plugins](https://github.com/endless-frontic/endless-plugins) · [Context Manager](https://github.com/endless-frontic/endless-memory) · [Skill Router](https://github.com/endless-frontic/endless-math-physics)
   <br>**Yan Wang**, Guo Chen, Yijun Lu, Yichen Xiong, Ziyue Wang, Yifu Xu, Linfeng Zhang, Siheng Chen.
@@ -87,11 +91,13 @@ In [Temp-LoRA](https://arxiv.org/abs/2401.11504), we trained a temporary adapter
 - [The End of Manual Decoding: Towards Truly End-to-End Language Models](https://arxiv.org/abs/2510.26697). ICLR 2026.
   <br>Zhichao Wang, Dongyang Ma, Xinting Huang, Deng Cai, Tian Lan, Jiahao Xu, Haitao Mi, Xiaoying Tang, **Yan Wang**\*.
 
+<a id="retrieval-guided-dialogue-generation"></a>
+
 ### Retrieval and Generation
 
-Our early dialogue models built a response from the structure of a retrieved example. With Copy is All You Need (CoG), the model can copy whole phrases from a collection of texts. DeepSeek’s [Engram paper](https://arxiv.org/abs/2601.07372) discusses CoG alongside REALM and RETRO as approaches to non-parametric memory.
+Our early dialogue models built a response from the structure of a retrieved example. In *Copy Is All You Need*, we introduced CoG, a model that generates text by copying words and phrases from a text collection. DeepSeek’s [Engram paper](https://arxiv.org/abs/2601.07372) discusses CoG alongside REALM and RETRO as approaches to non-parametric memory.
 
-- [Copy Is All You Need](https://arxiv.org/abs/2307.06962). ICLR 2023. [CoG code](https://github.com/gmftbyGMFTBY/Copyisallyouneed) · [Code and paper](https://github.com/gmftbyGMFTBY/Copyisallyouneed)
+- [Copy Is All You Need](https://arxiv.org/abs/2307.06962). ICLR 2023. [CoG code](https://github.com/gmftbyGMFTBY/Copyisallyouneed) · [Zhihu](https://zhuanlan.zhihu.com/p/647457020)
   <br>Tian Lan, Deng Cai, **Yan Wang**\*, Heyan Huang, Xian-Ling Mao.
 
 - [Neural Machine Translation with Monolingual Translation Memory](https://aclanthology.org/2021.acl-long.567/). ACL 2021. **Outstanding Paper Award**. [Code](https://github.com/jcyk/copyisallyouneed) · [Coverage](https://www.jiqizhixin.com/articles/2021-08-05-4)
@@ -108,7 +114,7 @@ Our early dialogue models built a response from the structure of a retrieved exa
 
 ### Game AI
 
-For live *Honor of Kings* commentary, we built models that predict who will win and identify which events shaped the prediction. I also study how language models can play characters and run games from written rules.
+For live *Honor of Kings* commentary, we built models that predict match outcomes and explain which factors influenced those predictions. I also study how language models can play characters and run games from written rules.
 
 - [The Oscars of AI Theater: A Survey on Role-Playing with Language Models](https://arxiv.org/abs/2407.11484). arXiv 2024. [Reading list](https://github.com/nuochenpku/Awesome-Role-Play-Papers)
   <br>Nuo Chen, **Yan Wang**\*, Yang Deng, Jia Li.
@@ -122,7 +128,7 @@ For live *Honor of Kings* commentary, we built models that predict who will win 
 - [Predicting Events in MOBA Games: Prediction, Attribution, and Evaluation](https://arxiv.org/abs/2012.09424). IEEE Transactions on Games, 2023. **Best Paper Award nominee, 2025**.
   <br>Zelong Yang, **Yan Wang**\*, Piji Li, Shaobin Lin, Shuming Shi, Shao-Lun Huang, Wei Bi.
 
-- [Interpretable Real-Time Win Prediction for Honor of Kings](https://arxiv.org/abs/2008.06313). IEEE Transactions on Games, 2022.
+- [Interpretable Real-Time Win Prediction for Honor of Kings, a Popular Mobile MOBA Esport](https://arxiv.org/abs/2008.06313). IEEE Transactions on Games, 2022.
   <br>Zelong Yang, Zhufeng Pan, **Yan Wang**\*, Deng Cai, Shuming Shi, Shao-Lun Huang, Wei Bi, Xiaojiang Liu.
 
 ### Math Word Problems
@@ -159,7 +165,7 @@ In our early work on mathematical reasoning, we trained neural networks to trans
 
 ### Text Generation
 
-- [Effidit: Your AI Writing Assistant](https://arxiv.org/abs/2208.01815). [ACL 2023 demo](https://aclanthology.org/2023.acl-demo.49/) · [Product](https://effidit.qq.com/)
+- [Effidit: Your AI Writing Assistant](https://arxiv.org/abs/2208.01815). Technical report, 2022. [ACL 2023 demo](https://aclanthology.org/2023.acl-demo.49/) · [Product](https://effidit.qq.com/)
   <br>Shuming Shi, Enbo Zhao, Duyu Tang, **Yan Wang**, Piji Li, Wei Bi, Haiyun Jiang, Guoping Huang, Leyang Cui, Xinting Huang, Cong Zhou, Yong Dai, Dongyang Ma.
 
 - [A Contrastive Framework for Neural Text Generation](https://arxiv.org/abs/2202.06417). NeurIPS 2022.
